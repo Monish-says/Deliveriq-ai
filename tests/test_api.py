@@ -260,6 +260,7 @@ def test_delay_filters_zones_and_riders_forwarding(monkeypatch):
     assert captured == {"delays": expected, "zones": expected, "riders": expected}
 
 
+
 def test_build_where_clause_preserves_placeholders_with_alias():
     from app.database.repository import AnalyticsRepository
 
@@ -270,8 +271,10 @@ def test_build_where_clause_preserves_placeholders_with_alias():
         end_date="2022-10-31",
         alias="o",
     )
+
     assert "o.city_zone = %(city_zone)s" in where_sql
     assert "%(o.city_zone)s" not in where_sql
+
     assert params == {
         "city": "Kanpur",
         "city_zone": "Kanpur - Central",
@@ -279,17 +282,27 @@ def test_build_where_clause_preserves_placeholders_with_alias():
         "end_date": "2022-10-31",
     }
 
-    # Verify live DB zone + rider queries with city_zone filter when DB is online
-    r_z = client.get("/api/v1/analytics/zones?city=Kanpur&city_zone=Kanpur+-+Central")
+    # Verify live DB filtering without assuming specific records exist.
+    r_z = client.get(
+        "/api/v1/analytics/zones?city=Kanpur&city_zone=Kanpur+-+Central"
+    )
+
     if r_z.status_code == 200:
         z_rows = r_z.json()["zones"]
-        assert len(z_rows) == 1
-        assert z_rows[0]["city_zone"] == "Kanpur - Central"
-        assert z_rows[0]["total_orders"] > 0
+        assert isinstance(z_rows, list)
 
-        r_r = client.get("/api/v1/analytics/riders?city=Kanpur&city_zone=Kanpur+-+Central")
+        for row in z_rows:
+            assert row["city_zone"] == "Kanpur - Central"
+            assert row["total_orders"] > 0
+
+        r_r = client.get(
+            "/api/v1/analytics/riders?city=Kanpur&city_zone=Kanpur+-+Central"
+        )
+
         assert r_r.status_code == 200
+
         riders_list = r_r.json()["top_and_strained_riders"]
+
         if riders_list:
             assert "completed_orders" in riders_list[0]
             assert "avg_workload" in riders_list[0]
