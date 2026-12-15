@@ -1,3 +1,32 @@
+# DeliverIQ AI — Food Delivery Prediction & Operations Intelligence
+
+<p align="center">
+  <a href="https://deliveriq-517801.web.app/">
+    <img src="https://img.shields.io/badge/Live%20Demo-deliveriq--517801.web.app-brightgreen?style=for-the-badge" alt="Live Demo">
+  </a>
+</p>
+
+🔗 **Live Web App:** https://deliveriq-517801.web.app/
+
+---
+
+## 📸 Screenshots
+
+### Home Page
+![Home Page](docs/screenshots/home.png)
+
+### Prediction Page
+![Prediction Page](docs/screenshots/prediction.png)
+
+### Operations Dashboard
+![Operations Dashboard](docs/screenshots/dashboard.png)
+
+### Analytics / Insights
+![Analytics](docs/screenshots/analytics.png)
+
+---
+
+(rest of your existing README continues below)
 <div align="center">
 
 <img src="./docs/diagrams/01-system-architecture.svg" alt="DeliverIQ AI System Architecture" width="920"/>
