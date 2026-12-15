@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-label="DeliverIQ AI Overall System Architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-sky" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <filter id="card-shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="640" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <g transform="translate(28, 22)">
+    <rect x="0" y="0" width="34" height="34" rx="8" fill="#0F172A"/>
+    <path d="M8 23L14 12L20 18L26 10" stroke="#38BDF8" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="26" cy="10" r="2.6" fill="#10B981"/>
+    <text x="46" y="15" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#0F172A">DELIVERIQ AI — Overall System Architecture</text>
+    <text x="46" y="32" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" fill="#475569">Modular Monolith: Data Engineering · Classical ML · PostgreSQL 17 · FastAPI · React + MapLibre</text>
+  </g>
+
+  <!-- Column 1: Data & Offline ML Pipeline -->
+  <rect x="28" y="80" width="290" height="532" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <text x="44" y="106" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A" letter-spacing="0.5">1. DATA &amp; OFFLINE ML PIPELINE</text>
+
+  <rect x="44" y="122" width="258" height="72" rx="8" fill="#FFFFFF" stroke="#93C5FD" filter="url(#card-shadow)"/>
+  <text x="58" y="143" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Public Zomato + Synthetic Data</text>
+  <text x="58" y="160" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#475569">38,129 Zomato (MIT) + 461,871 seeded synthetic</text>
+  <text x="58" y="176" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0284C7">download_data.py · generate_data.py (500k rows)</text>
+
+  <rect x="44" y="216" width="258" height="72" rx="8" fill="#FFFFFF" stroke="#93C5FD" filter="url(#card-shadow)"/>
+  <text x="58" y="237" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Preparation &amp; GEO-1 Normalization</text>
+  <text x="58" y="254" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#475569">22 canonical cities, 110 spatial zones, causal</text>
+  <text x="58" y="270" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#475569">as-of sweep, 70/15/15 chronological split</text>
+
+  <rect x="44" y="310" width="258" height="104" rx="8" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="58" y="332" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0F172A">PostgreSQL 17 Data Warehouse</text>
+  <text x="58" y="350" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#475569">historical_orders (12 monthly partitions + def)</text>
+  <text x="58" y="366" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#475569">ROWS BETWEEN 20 PRECEDING AND 1 PRECEDING</text>
+  <text x="58" y="382" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#475569">Strictly delivered_at &lt; prediction_timestamp</text>
+  <text x="58" y="398" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#059669">5 composite B-tree + BRIN indexes</text>
+
+  <rect x="44" y="436" width="258" height="82" rx="8" fill="#FFFFFF" stroke="#93C5FD" filter="url(#card-shadow)"/>
+  <text x="58" y="457" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Model Training &amp; Comparison</text>
+  <text x="58" y="474" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#475569">Naive (11.461m) vs RF (3.845m) vs CatBoost</text>
+  <text x="58" y="490" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#0284C7">Selected: CatBoost (3.541 min MAE, R2 0.903)</text>
+  <text x="58" y="506" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#475569">32 pre-acceptance features + festival eval</text>
+
+  <rect x="44" y="536" width="258" height="60" rx="8" fill="#0F172A"/>
+  <text x="58" y="560" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Model &amp; Evaluation Artifacts</text>
+  <text x="58" y="578" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#94A3B8">model_bundle.joblib (v1.1.0) · metrics JSON</text>
+
+  <!-- Vertical Arrows Col 1 -->
+  <line x1="173" y1="194" x2="173" y2="214" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="173" y1="288" x2="173" y2="308" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="173" y1="414" x2="173" y2="434" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="173" y1="518" x2="173" y2="534" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Column 2: FastAPI Backend + Services -->
+  <rect x="358" y="80" width="400" height="532" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="376" y="106" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0F172A" letter-spacing="0.5">2. FASTAPI SERVING &amp; INTELLIGENCE LAYER</text>
+
+  <rect x="376" y="122" width="364" height="62" rx="8" fill="#0F172A" filter="url(#card-shadow)"/>
+  <text x="392" y="146" font-family="Inter, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">FastAPI REST + SSE Gateway (app/main.py)</text>
+  <text x="392" y="166" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#94A3B8">Pydantic validation · CORS · /health · /version · /api/v1/*</text>
+
+  <rect x="376" y="204" width="174" height="108" rx="8" fill="#FFFFFF" stroke="#CBD5E1" filter="url(#card-shadow)"/>
+  <text x="390" y="226" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#0284C7">ML Inference &amp; SHAP</text>
+  <text x="390" y="244" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">POST /predict, /explain</text>
+  <text x="390" y="260" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">CatBoost exact TreeSHAP</text>
+  <text x="390" y="276" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">Calibrated P15-P85 bands</text>
+  <text x="390" y="292" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">Feature source echo</text>
+
+  <rect x="566" y="204" width="174" height="108" rx="8" fill="#FFFFFF" stroke="#CBD5E1" filter="url(#card-shadow)"/>
+  <text x="580" y="226" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#4F46E5">Delay Intelligence</text>
+  <text x="580" y="244" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">Parameterized pgSQL ops</text>
+  <text x="580" y="260" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">City, zone, date filtering</text>
+  <text x="580" y="276" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">Threshold-gated alerts</text>
+  <text x="580" y="292" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">Zone, rider &amp; prep recs</text>
+
+  <rect x="376" y="330" width="364" height="96" rx="8" fill="#FFFFFF" stroke="#CBD5E1" filter="url(#card-shadow)"/>
+  <text x="392" y="352" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#059669">Delivery Simulation Engine (app/simulation/engine.py)</text>
+  <text x="392" y="370" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#475569">Piecewise Haversine polyline interpolation · TTL + LRU SimulationStore (500 max)</text>
+  <text x="392" y="388" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#475569">Controls: Start / Pause / Resume / Reset / 1x–10x · Live SSE /stream</text>
+  <text x="392" y="406" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#475569">5 dynamic disruptions: rainfall, congestion spike, detour, prep delay, stacking</text>
+
+  <!-- External Integrations Box inside Col 2 -->
+  <rect x="376" y="446" width="364" height="150" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4 3"/>
+  <text x="392" y="468" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">External API Adapters (TTL Cache + Retries + Honest Fallbacks)</text>
+
+  <rect x="390" y="482" width="106" height="98" rx="6" fill="#F0F9FF" stroke="#BAE6FD"/>
+  <text x="400" y="502" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#0369A1">Open-Meteo</text>
+  <text x="400" y="520" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#475569">Temp, rain, WMO</text>
+  <text x="400" y="535" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#475569">code, wind speed</text>
+  <text x="400" y="555" font-family="Inter, Segoe UI, sans-serif" font-size="9" font-weight="600" fill="#0284C7">Fallback labeled</text>
+
+  <rect x="506" y="482" width="106" height="98" rx="6" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="516" y="502" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#047857">OSRM / ORS</text>
+  <text x="516" y="520" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#475569">Road geometry</text>
+  <text x="516" y="535" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#475569">GeoJSON &amp; km</text>
+  <text x="516" y="555" font-family="Inter, Segoe UI, sans-serif" font-size="9" font-weight="600" fill="#059669">Live road routing</text>
+
+  <rect x="622" y="482" width="106" height="98" rx="6" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="632" y="502" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#B45309">TomTom Flow</text>
+  <text x="632" y="520" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#475569">Optional API key</text>
+  <text x="632" y="535" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#475569">Congestion tier</text>
+  <text x="632" y="555" font-family="Inter, Segoe UI, sans-serif" font-size="9" font-weight="600" fill="#D97706">Scenario simulated</text>
+
+  <!-- Column 3: Frontend UI -->
+  <rect x="798" y="80" width="294" height="532" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <text x="814" y="106" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#065F46" letter-spacing="0.5">3. ENTERPRISE REACT + TS SPA</text>
+
+  <rect x="814" y="122" width="262" height="58" rx="8" fill="#FFFFFF" stroke="#6EE7B7" filter="url(#card-shadow)"/>
+  <text x="828" y="144" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Executive Overview</text>
+  <text x="828" y="162" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">500k KPIs, hourly trends, zone &amp; weather charts</text>
+
+  <rect x="814" y="192" width="262" height="58" rx="8" fill="#FFFFFF" stroke="#6EE7B7" filter="url(#card-shadow)"/>
+  <text x="828" y="214" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Delivery Prediction + SHAP</text>
+  <text x="828" y="232" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">All 32 features, live weather pull, driver bars</text>
+
+  <rect x="814" y="262" width="262" height="72" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="828" y="284" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#0284C7">Live Simulator (MapLibre + Turf)</text>
+  <text x="828" y="302" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">OpenFreeMap vector tiles, 60fps courier icon,</text>
+  <text x="828" y="318" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">rain/storm overlay &amp; crimson roadblock stretch</text>
+
+  <rect x="814" y="346" width="262" height="58" rx="8" fill="#FFFFFF" stroke="#6EE7B7" filter="url(#card-shadow)"/>
+  <text x="828" y="368" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Delay Intelligence &amp; Operations</text>
+  <text x="828" y="386" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">Filtered SQL analytics &amp; evidence-backed actions</text>
+
+  <rect x="814" y="416" width="262" height="58" rx="8" fill="#FFFFFF" stroke="#6EE7B7" filter="url(#card-shadow)"/>
+  <text x="828" y="438" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Festival Shift &amp; Model Eval</text>
+  <text x="828" y="456" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">Baseline/RF/CatBoost, residuals, permutation MAE</text>
+
+  <rect x="814" y="486" width="262" height="58" rx="8" fill="#FFFFFF" stroke="#6EE7B7" filter="url(#card-shadow)"/>
+  <text x="828" y="508" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Data Intelligence &amp; Status</text>
+  <text x="828" y="526" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">Partition counts, benchmarks, live integration probes</text>
+
+  <rect x="814" y="556" width="262" height="40" rx="8" fill="#0F172A"/>
+  <text x="828" y="580" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#38BDF8">Tailwind CSS v4 · Recharts · Lucide</text>
+
+  <!-- Cross-Column Arrows -->
+  <path d="M 302 566 L 340 566 L 340 258 L 374 258" fill="none" stroke="#0284C7" stroke-width="2" marker-end="url(#arrow-sky)"/>
+  <path d="M 302 362 L 540 362 L 540 296 L 564 296" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <path d="M 740 154 L 778 154 L 778 296 L 812 296" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+  <line x1="740" y1="378" x2="778" y2="378" stroke="#059669" stroke-width="2"/>
+  <line x1="778" y1="154" x2="778" y2="378" stroke="#059669" stroke-width="2"/>
+</svg>

@@ -1,0 +1,15 @@
+{
+  "total_records": 500000,
+  "train_count": 350000,
+  "val_count": 75000,
+  "sealed_test_count": 75000,
+  "sealed_test_pct": 15.0,
+  "train_start": "2022-02-11 00:06:23+05:30",
+  "train_end": "2022-10-10 06:42:51+05:30",
+  "val_start": "2022-10-10 06:50:31+05:30",
+  "val_end": "2022-12-06 21:43:13+05:30",
+  "sealed_test_start": "2022-12-06 21:43:18+05:30",
+  "sealed_test_end": "2023-01-31 23:59:05+05:30",
+  "train_public_count": 38129,
+  "train_synthetic_count": 311871
+}

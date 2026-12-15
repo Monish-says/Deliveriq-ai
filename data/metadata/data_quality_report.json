@@ -1,0 +1,74 @@
+{
+  "prepared_at_utc": "2026-12-14T15:45:57.099182+00:00",
+  "scale": "full",
+  "seed": 42,
+  "total_canonical_orders": 500000,
+  "public_orders": 38129,
+  "synthetic_orders": 461871,
+  "duplicates_removed": 0,
+  "invalid_rows_removed": 0,
+  "public_cleaning_stats": {
+    "raw_public_rows": 38964,
+    "dropped_missing_order_timestamp": 835,
+    "retained_public_rows": 38129,
+    "normalized_metropolitian_typos": 30036,
+    "midnight_pickup_rollovers_fixed": 0
+  },
+  "synthetic_cleaning_stats": {
+    "raw_synthetic_rows": 461871,
+    "normalized_weather_casing_whitespace": 3600,
+    "normalized_traffic_casing_whitespace": 3784
+  },
+  "missing_summary": [
+    {
+      "column": "temperature_c",
+      "missing_count": 45084,
+      "missing_pct": 9.017
+    },
+    {
+      "column": "rainfall_mm",
+      "missing_count": 45084,
+      "missing_pct": 9.017
+    },
+    {
+      "column": "rider_rating",
+      "missing_count": 11760,
+      "missing_pct": 2.352
+    },
+    {
+      "column": "rider_age",
+      "missing_count": 9476,
+      "missing_pct": 1.895
+    },
+    {
+      "column": "festival_name",
+      "missing_count": 433608,
+      "missing_pct": 86.722
+    },
+    {
+      "column": "rider_hist_avg_20",
+      "missing_count": 4525,
+      "missing_pct": 0.905
+    },
+    {
+      "column": "zone_prev_hour_avg_delivery",
+      "missing_count": 99057,
+      "missing_pct": 19.811
+    }
+  ],
+  "split_manifest": {
+    "total_records": 500000,
+    "train_count": 350000,
+    "val_count": 75000,
+    "sealed_test_count": 75000,
+    "sealed_test_pct": 15.0,
+    "train_start": "2022-02-11 00:06:23+05:30",
+    "train_end": "2022-10-10 06:42:51+05:30",
+    "val_start": "2022-10-10 06:50:31+05:30",
+    "val_end": "2022-12-06 21:43:13+05:30",
+    "sealed_test_start": "2022-12-06 21:43:18+05:30",
+    "sealed_test_end": "2023-01-31 23:59:05+05:30",
+    "train_public_count": 38129,
+    "train_synthetic_count": 311871
+  }
+}

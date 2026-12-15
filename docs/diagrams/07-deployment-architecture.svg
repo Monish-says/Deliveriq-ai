@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520" role="img" aria-label="DeliverIQ AI Free-Tier Cloud Deployment Architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-sky" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="520" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <g transform="translate(28, 20)">
+    <rect x="0" y="0" width="32" height="32" rx="8" fill="#0F172A"/>
+    <path d="M7 22L13 12L19 17L25 9" stroke="#38BDF8" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+    <circle cx="25" cy="9" r="2.4" fill="#10B981"/>
+    <text x="44" y="14" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Cloud Deployment Architecture (Free-Tier Production Stack)</text>
+    <text x="44" y="30" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" fill="#475569">Firebase Hosting Spark → Render Free Docker Service → Neon Serverless PostgreSQL 18 + External Geospatial APIs</text>
+  </g>
+
+  <!-- User Browser -->
+  <rect x="28" y="110" width="180" height="128" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="28" y="110" width="180" height="28" rx="10" fill="#334155"/>
+  <text x="44" y="129" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">END USER BROWSER</text>
+  <text x="44" y="160" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0F172A">HTTPS SPA Client</text>
+  <text x="44" y="178" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• Recharts Analytics</text>
+  <text x="44" y="195" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• MapLibre GL JS</text>
+  <text x="44" y="212" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• Live SSE EventSource</text>
+
+  <!-- Firebase Hosting -->
+  <rect x="246" y="110" width="224" height="128" rx="10" fill="#FFFFFF" stroke="#FBBF24" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="246" y="110" width="224" height="28" rx="10" fill="#D97706"/>
+  <text x="260" y="129" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">FIREBASE HOSTING (SPARK)</text>
+  <text x="260" y="156" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#0284C7">deliveriq-517801.web.app</text>
+  <text x="260" y="175" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">Static Vite/React Dist Bundle</text>
+  <text x="260" y="193" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">firebase.json SPA rewrites</text>
+  <text x="260" y="211" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">VITE_API_BASE_URL injected</text>
+
+  <!-- Render Backend -->
+  <rect x="514" y="84" width="276" height="186" rx="10" fill="#0F172A" filter="url(#shadow)"/>
+  <rect x="514" y="84" width="276" height="30" rx="10" fill="#0284C7"/>
+  <text x="530" y="104" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">RENDER FREE WEB SERVICE</text>
+  <text x="530" y="132" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#38BDF8">deliveriq-ai-api.onrender.com</text>
+  <text x="530" y="152" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#CBD5E1">• Docker container (render.yaml, 1 worker)</text>
+  <text x="530" y="170" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#CBD5E1">• FastAPI + Pydantic + CORS Origin Policy</text>
+  <text x="530" y="188" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#CBD5E1">• CatBoost deliveriq-catboost-v1.1.0</text>
+  <text x="530" y="206" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#CBD5E1">• TreeSHAP + SimulationStore</text>
+  <text x="530" y="226" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#34D399">• Env secrets isolated server-side only</text>
+  <text x="530" y="246" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#94A3B8">Auto-deploys via GitLab main commits</text>
+
+  <!-- Neon DB -->
+  <rect x="836" y="76" width="256" height="122" rx="10" fill="#FFFFFF" stroke="#34D399" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="836" y="76" width="256" height="28" rx="10" fill="#059669"/>
+  <text x="850" y="95" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">NEON CLOUD POSTGRESQL</text>
+  <text x="850" y="122" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">Singapore AWS Free Tier (SSL)</text>
+  <text x="850" y="140" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• 500,000 partitioned order rows</text>
+  <text x="850" y="158" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• psycopg3 Pooler (prepare_threshold=None)</text>
+  <text x="850" y="176" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#059669">Seeded via scripts/seed_cloud_db.py</text>
+
+  <!-- External Services -->
+  <rect x="836" y="218" width="256" height="132" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4 3" filter="url(#shadow)"/>
+  <text x="850" y="242" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#0F172A">EXTERNAL INTEGRATIONS</text>
+  <text x="850" y="262" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#334155">• Open-Meteo Forecast API (weather)</text>
+  <text x="850" y="280" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#334155">• OSRM / OpenRouteService (road geometry)</text>
+  <text x="850" y="298" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#334155">• OpenFreeMap Vector Tiles (MapLibre)</text>
+  <text x="850" y="316" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#D97706">• TomTom Flow (optional / Simulated)</text>
+  <text x="850" y="336" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#475569">Health probes surfaced in System Status</text>
+
+  <!-- Git Sources Footer -->
+  <rect x="28" y="382" width="1064" height="106" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <text x="48" y="408" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">DUAL-REMOTE GIT WORKFLOW (PRESERVES DEPLOYMENT PIPELINE)</text>
+  <text x="48" y="432" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#0F172A">• GitHub Team Remote (github):  github.com/Monish-says/Deliveriq-ai  — Official Hackathon Submission &amp; Two-Member Review/CI (.github/workflows/ci.yml)</text>
+  <text x="48" y="454" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#0F172A">• GitLab Deploy Remote (origin):  gitlab.com/amrita-group9341751/deliveriq-ai  — Preserved Render Blueprint autoDeployTrigger: commit Source</text>
+  <text x="48" y="474" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#475569">Production database credentials (DATABASE_URL) remain exclusively in Render environment settings — never committed to Git.</text>
+
+  <!-- Network Arrows -->
+  <line x1="208" y1="174" x2="244" y2="174" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="470" y1="174" x2="512" y2="174" stroke="#0284C7" stroke-width="2" marker-end="url(#arrow-sky)"/>
+  <path d="M 118 238 L 118 296 L 964 296 L 964 352" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <path d="M 790 138 L 834 138" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 790 226 L 814 226 L 814 282 L 834 282" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

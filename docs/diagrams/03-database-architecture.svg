@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" role="img" aria-label="DeliverIQ AI PostgreSQL Database Architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="620" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <g transform="translate(28, 20)">
+    <rect x="0" y="0" width="32" height="32" rx="8" fill="#0F172A"/>
+    <path d="M7 22L13 12L19 17L25 9" stroke="#38BDF8" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+    <circle cx="25" cy="9" r="2.4" fill="#10B981"/>
+    <text x="44" y="14" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#0F172A">PostgreSQL 17 Schema, Monthly Partitioning &amp; Indexing</text>
+    <text x="44" y="30" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" fill="#475569">sql/schema.sql · sql/features.sql · sql/indexes.sql · 500,000 Partitioned Orders · 2,082.3x As-Of Lookup Speedup</text>
+  </g>
+
+  <!-- Dimension Tables (Left) -->
+  <rect x="28" y="76" width="286" height="122" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="28" y="76" width="286" height="28" rx="10" fill="#1E3A8A"/>
+  <text x="42" y="95" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">city_zones_ref (110 spatial zones)</text>
+  <text x="42" y="122" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#0284C7">PK  city_zone VARCHAR(96)</text>
+  <text x="42" y="140" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#334155">     city, canonical_city_name VARCHAR(64)</text>
+  <text x="42" y="158" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#334155">     zone_sector CHECK (Central | NE | NW | SE | SW)</text>
+  <text x="42" y="176" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#334155">     centroid_lat, centroid_lon DOUBLE PRECISION</text>
+
+  <rect x="28" y="218" width="286" height="114" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="28" y="218" width="286" height="28" rx="10" fill="#0284C7"/>
+  <text x="42" y="237" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">restaurants_ref (Kitchen Entities)</text>
+  <text x="42" y="264" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#0284C7">PK  restaurant_id VARCHAR(64)</text>
+  <text x="42" y="282" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#4F46E5">FK  city_zone -&gt; city_zones_ref(city_zone)</text>
+  <text x="42" y="300" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#334155">     city, restaurant_lat, restaurant_lon</text>
+
+  <rect x="28" y="352" width="286" height="106" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="28" y="352" width="286" height="28" rx="10" fill="#059669"/>
+  <text x="42" y="371" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">riders_ref (Courier Entities)</text>
+  <text x="42" y="398" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#0284C7">PK  rider_id VARCHAR(64)</text>
+  <text x="42" y="416" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#334155">     primary_city VARCHAR(64)</text>
+  <text x="42" y="434" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#334155">     vehicle_type CHECK (motorcycle|scooter|e|bike)</text>
+
+  <!-- Fact Table (Center) -->
+  <rect x="358" y="76" width="388" height="382" rx="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="358" y="76" width="388" height="34" rx="10" fill="#0F172A"/>
+  <text x="374" y="98" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">historical_orders (500,000 Rows · PARTITION BY RANGE)</text>
+
+  <text x="374" y="130" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#0284C7">PK (order_id, order_timestamp)</text>
+  <text x="374" y="148" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#4F46E5">FK city_zone, restaurant_id, rider_id</text>
+
+  <line x1="374" y1="158" x2="730" y2="158" stroke="#E2E8F0"/>
+  <text x="374" y="176" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Chronology &amp; Geo-Separation:</text>
+  <text x="374" y="193" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">order_timestamp, prediction_timestamp, split (train|val|sealed_test)</text>
+  <text x="374" y="209" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">raw_city_name, canonical_city_name, urbanization_category, location_precision</text>
+
+  <text x="374" y="233" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Prediction-Time Inputs + Causal SQL Features:</text>
+  <text x="374" y="250" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">distance_km, estimated_prep_time_min, weather_condition, traffic_level</text>
+  <text x="374" y="266" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">active_rider_orders, rider_rating, is_peak_hour, is_festival</text>
+  <text x="374" y="282" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#059669">rider_hist_avg_20, rider_hist_order_count (ROWS 20 PRECEDING..1 PRECEDING)</text>
+  <text x="374" y="298" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#059669">zone_prev_hour_avg_delivery, zone_prev_hour_order_count</text>
+
+  <line x1="374" y1="310" x2="730" y2="310" stroke="#E2E8F0"/>
+  <text x="374" y="328" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#E11D48">Post-Prediction Outcomes &amp; CHECK Constraints:</text>
+  <text x="374" y="345" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">actual_prep_time_min, pickup_timestamp, delivered_at, actual_delivery_time_min</text>
+  <text x="374" y="361" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">data_source ('zomato_hf_allenborochin' | 'deliveriq_synthetic_v1'), is_synthetic</text>
+  <text x="374" y="378" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#334155">CHECK(prediction_timestamp &gt;= order_timestamp), CHECK(distance_km &gt; 0)</text>
+
+  <rect x="374" y="394" width="356" height="50" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="386" y="413" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1E40AF">Strict As-Of Temporal Window Rule (sql/features.sql):</text>
+  <text x="386" y="431" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#1E3A8A">WHERE c.delivered_at &lt; o.prediction_timestamp (excludes in-flight &amp; future)</text>
+
+  <!-- FK Lines -->
+  <path d="M 314 136 L 356 144" fill="none" stroke="#4F46E5" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 314 275 L 356 144" fill="none" stroke="#4F46E5" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 314 404 L 356 144" fill="none" stroke="#4F46E5" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Right: Monthly Partitions & Indexes -->
+  <rect x="786" y="76" width="306" height="234" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="786" y="76" width="306" height="30" rx="10" fill="#334155"/>
+  <text x="800" y="96" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">12 Monthly Range Partitions + Default</text>
+  <text x="800" y="124" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-family-mono="true" fill="#334155">• historical_orders_2022_02  (Feb 2022)</text>
+  <text x="800" y="142" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#334155">• historical_orders_2022_03 ... 2022_09</text>
+  <text x="800" y="160" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#0284C7" font-weight="600">• historical_orders_2022_10  (Diwali / Val start)</text>
+  <text x="800" y="178" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#334155">• historical_orders_2022_11  (Val window)</text>
+  <text x="800" y="196" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#E11D48" font-weight="600">• historical_orders_2022_12  (Sealed Test start)</text>
+  <text x="800" y="214" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#E11D48" font-weight="600">• historical_orders_2023_01  (Sealed Test end)</text>
+  <text x="800" y="232" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#64748B">• historical_orders_default  (Safety net)</text>
+  <rect x="800" y="246" width="278" height="50" rx="6" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="810" y="265" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#065F46">Partition Pruning Verified (Q1 Benchmark):</text>
+  <text x="810" y="282" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#047857">Touches only 1/13 partition (historical_orders_2022_10)</text>
+
+  <rect x="786" y="328" width="306" height="130" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="786" y="328" width="306" height="28" rx="10" fill="#4F46E5"/>
+  <text x="800" y="347" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">5 Indexes (sql/indexes.sql)</text>
+  <text x="800" y="373" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#334155">1. B-tree (city_zone, order_timestamp)</text>
+  <text x="800" y="390" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#334155">2. B-tree (rider_id, order_timestamp)</text>
+  <text x="800" y="407" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#059669" font-weight="600">3. B-tree (rider_id, delivered_at DESC, order_id)</text>
+  <text x="800" y="424" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#334155">4. B-tree (city_zone, delivered_at DESC)</text>
+  <text x="800" y="441" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#334155">5. BRIN (order_timestamp) pages_per_range=64</text>
+
+  <line x1="746" y1="190" x2="784" y2="190" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="746" y1="392" x2="784" y2="392" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Bottom Benchmark Evidence Bar -->
+  <rect x="28" y="482" width="1064" height="114" rx="10" fill="#0F172A"/>
+  <text x="48" y="508" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#38BDF8">EXPLAIN ANALYZE VERIFIED SPEEDUPS (500,000 Historical Rows · benchmarks/explain_analyze_summary.json)</text>
+
+  <rect x="48" y="522" width="324" height="58" rx="6" fill="#1E293B"/>
+  <text x="62" y="544" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Q1 · Zone Month Aggregation</text>
+  <text x="62" y="564" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#94A3B8">31.93 ms → 3.21 ms  </text>
+  <text x="196" y="564" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#34D399">(9.96x faster · Bitmap Scan)</text>
+
+  <rect x="394" y="522" width="336" height="58" rx="6" fill="#1E293B"/>
+  <text x="408" y="544" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Q2 · Rider As-Of 20-Order Window</text>
+  <text x="408" y="564" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#94A3B8">3,346.26 ms → 1.61 ms  </text>
+  <text x="546" y="564" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#34D399">(2,082.30x faster · Index Scan)</text>
+
+  <rect x="752" y="522" width="320" height="58" rx="6" fill="#1E293B"/>
+  <text x="766" y="544" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Q3 · Zone Previous-Hour Lookup</text>
+  <text x="766" y="564" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#94A3B8">130.62 ms → 0.57 ms  </text>
+  <text x="898" y="564" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#34D399">(231.18x faster · Index Scan)</text>
+</svg>

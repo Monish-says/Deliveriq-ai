@@ -1,0 +1,43 @@
+# Environments & secrets
+.env
+.venv/
+venv/
+.pgdata/
+catboost_info/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Large generated datasets (reproducible via scripts/)
+data/raw/*.csv
+data/raw/*.parquet
+data/processed/*.csv
+data/processed/*.parquet
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/metadata/.gitkeep
+
+# Trained binary model files (track 0.99MB model_bundle.joblib for Cloud/Streamlit deploy)
+artifacts/**/*.joblib
+artifacts/*.joblib
+artifacts/*.cbm
+artifacts/*.pkl
+!artifacts/model_bundle.joblib
+!artifacts/.gitkeep
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Staging bundle for Hugging Face Spaces (reproducible via scripts/prepare_hf_bundle.py)
+hf_space_bundle/
+.firebase/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,53 @@
+{
+  "dataset_id": "allenborochin/zomato_delivery_EDA",
+  "source_url": "https://huggingface.co/datasets/allenborochin/zomato_delivery_EDA/resolve/main/zomato_cleaned.csv",
+  "original_kaggle_source": "saurabhbadole/zomato-delivery-operations-analytics-dataset",
+  "license": "MIT",
+  "downloaded_at_utc": "2026-12-14T15:45:42.934455+00:00",
+  "file_path": "data\\raw\\zomato_cleaned.csv",
+  "sha256": "a76ed049cd698b189797b180ffce60dcdad7b45b99729cd171b5562ec585eb0c",
+  "row_count": 38964,
+  "column_count": 22,
+  "columns": [
+    "ID",
+    "Delivery_person_ID",
+    "Delivery_person_Age",
+    "Delivery_person_Ratings",
+    "Restaurant_latitude",
+    "Restaurant_longitude",
+    "Delivery_location_latitude",
+    "Delivery_location_longitude",
+    "Order_Date",
+    "Time_Orderd",
+    "Time_Order_picked",
+    "Weather_conditions",
+    "Road_traffic_density",
+    "Vehicle_condition",
+    "Type_of_order",
+    "Type_of_vehicle",
+    "multiple_deliveries",
+    "Festival",
+    "City",
+    "Time_taken (min)",
+    "distance_km",
+    "delivery_speed"
+  ],
+  "target_column": "Time_taken (min)",
+  "target_stats": {
+    "min": 10.0,
+    "median": 26.0,
+    "mean": 26.5815,
+    "max": 54.0
+  },
+  "null_counts": {
+    "Delivery_person_Age": 1019,
+    "Delivery_person_Ratings": 1055,
+    "Time_Orderd": 835
+  },
+  "detected_quirks": {
+    "excel_serial_fraction_time_orderd_rows": 3510,
+    "midnight_24_hour_rollover_picked_rows": 738,
+    "city_typo_metropolitian_rows": 30036,
+    "missing_time_orderd_rows": 835
+  }
+}

@@ -1,0 +1,349 @@
+{
+  "selected_model": "CatBoost",
+  "model_version": "deliveriq-catboost-v1.0.0",
+  "global_feature_importance": [
+    {
+      "feature": "distance_x_traffic",
+      "display_name": "Distance \u00d7 Traffic Interaction",
+      "importance_pct": 29.84
+    },
+    {
+      "feature": "distance_km",
+      "display_name": "Delivery Distance (km)",
+      "importance_pct": 13.47
+    },
+    {
+      "feature": "prep_plus_workload",
+      "display_name": "Prep Time + Workload Index",
+      "importance_pct": 12.06
+    },
+    {
+      "feature": "is_festival",
+      "display_name": "Festival Period",
+      "importance_pct": 11.17
+    },
+    {
+      "feature": "rider_hist_avg_20",
+      "display_name": "Rider Trailing 20-Order Avg (min)",
+      "importance_pct": 8.75
+    },
+    {
+      "feature": "temperature_c",
+      "display_name": "Temperature (\u00b0C)",
+      "importance_pct": 8.09
+    },
+    {
+      "feature": "rainfall_mm",
+      "display_name": "Rainfall (mm)",
+      "importance_pct": 2.74
+    },
+    {
+      "feature": "city",
+      "display_name": "City",
+      "importance_pct": 2.15
+    },
+    {
+      "feature": "distance_band",
+      "display_name": "Distance Band",
+      "importance_pct": 2.04
+    },
+    {
+      "feature": "weather_condition",
+      "display_name": "Weather Condition",
+      "importance_pct": 1.72
+    },
+    {
+      "feature": "active_rider_orders",
+      "display_name": "Active Rider Orders",
+      "importance_pct": 1.66
+    },
+    {
+      "feature": "weather_severity_score",
+      "display_name": "Weather Severity Score",
+      "importance_pct": 1.29
+    },
+    {
+      "feature": "rider_rating",
+      "display_name": "Rider Rating",
+      "importance_pct": 1.05
+    },
+    {
+      "feature": "vehicle_type",
+      "display_name": "Vehicle Type",
+      "importance_pct": 0.94
+    },
+    {
+      "feature": "vehicle_condition",
+      "display_name": "Vehicle Condition",
+      "importance_pct": 0.83
+    },
+    {
+      "feature": "zone_prev_hour_order_count",
+      "display_name": "Zone Prev-Hour Volume",
+      "importance_pct": 0.38
+    },
+    {
+      "feature": "traffic_level",
+      "display_name": "Traffic Density",
+      "importance_pct": 0.34
+    },
+    {
+      "feature": "order_hour",
+      "display_name": "Order Hour",
+      "importance_pct": 0.25
+    },
+    {
+      "feature": "rider_hist_order_count",
+      "display_name": "Rider Completed Order Count",
+      "importance_pct": 0.24
+    },
+    {
+      "feature": "hour_cos",
+      "display_name": "Time-of-Day Cyclical (Cos)",
+      "importance_pct": 0.2
+    },
+    {
+      "feature": "estimated_prep_time_min",
+      "display_name": "Est. Preparation Time (min)",
+      "importance_pct": 0.18
+    },
+    {
+      "feature": "rider_experience_log",
+      "display_name": "Rider Experience (Log Orders)",
+      "importance_pct": 0.18
+    },
+    {
+      "feature": "hour_sin",
+      "display_name": "Time-of-Day Cyclical (Sin)",
+      "importance_pct": 0.15
+    },
+    {
+      "feature": "city_zone",
+      "display_name": "City Zone",
+      "importance_pct": 0.12
+    },
+    {
+      "feature": "traffic_severity_score",
+      "display_name": "Traffic Severity Score",
+      "importance_pct": 0.05
+    },
+    {
+      "feature": "order_type",
+      "display_name": "Order Category",
+      "importance_pct": 0.04
+    },
+    {
+      "feature": "prep_time_category",
+      "display_name": "Preparation Tier",
+      "importance_pct": 0.03
+    },
+    {
+      "feature": "zone_prev_hour_avg_delivery",
+      "display_name": "Zone Prev-Hour Avg Duration (min)",
+      "importance_pct": 0.02
+    },
+    {
+      "feature": "is_peak_hour",
+      "display_name": "Peak Hour Surge",
+      "importance_pct": 0.01
+    },
+    {
+      "feature": "order_day",
+      "display_name": "Day of Week",
+      "importance_pct": 0.0
+    },
+    {
+      "feature": "is_weekend",
+      "display_name": "Weekend Order",
+      "importance_pct": 0.0
+    }
+  ],
+  "permutation_importance": [
+    {
+      "feature": "distance_x_traffic",
+      "display_name": "Distance \u00d7 Traffic Interaction",
+      "mae_increase_min": 5.0948,
+      "std_min": 0.0671
+    },
+    {
+      "feature": "prep_plus_workload",
+      "display_name": "Prep Time + Workload Index",
+      "mae_increase_min": 2.2607,
+      "std_min": 0.0427
+    },
+    {
+      "feature": "distance_km",
+      "display_name": "Delivery Distance (km)",
+      "mae_increase_min": 1.8932,
+      "std_min": 0.0068
+    },
+    {
+      "feature": "is_festival",
+      "display_name": "Festival Period",
+      "mae_increase_min": 1.5748,
+      "std_min": 0.031
+    },
+    {
+      "feature": "city",
+      "display_name": "City",
+      "mae_increase_min": 0.3678,
+      "std_min": 0.0166
+    },
+    {
+      "feature": "rider_hist_avg_20",
+      "display_name": "Rider Trailing 20-Order Avg (min)",
+      "mae_increase_min": 0.2674,
+      "std_min": 0.0068
+    },
+    {
+      "feature": "active_rider_orders",
+      "display_name": "Active Rider Orders",
+      "mae_increase_min": 0.2349,
+      "std_min": 0.01
+    },
+    {
+      "feature": "vehicle_type",
+      "display_name": "Vehicle Type",
+      "mae_increase_min": 0.1896,
+      "std_min": 0.0124
+    },
+    {
+      "feature": "weather_condition",
+      "display_name": "Weather Condition",
+      "mae_increase_min": 0.1435,
+      "std_min": 0.0049
+    },
+    {
+      "feature": "distance_band",
+      "display_name": "Distance Band",
+      "mae_increase_min": 0.1194,
+      "std_min": 0.0044
+    },
+    {
+      "feature": "vehicle_condition",
+      "display_name": "Vehicle Condition",
+      "mae_increase_min": 0.1148,
+      "std_min": 0.0039
+    },
+    {
+      "feature": "weather_severity_score",
+      "display_name": "Weather Severity Score",
+      "mae_increase_min": 0.0854,
+      "std_min": 0.0026
+    },
+    {
+      "feature": "rider_rating",
+      "display_name": "Rider Rating",
+      "mae_increase_min": 0.0846,
+      "std_min": 0.0043
+    },
+    {
+      "feature": "rainfall_mm",
+      "display_name": "Rainfall (mm)",
+      "mae_increase_min": 0.075,
+      "std_min": 0.003
+    },
+    {
+      "feature": "traffic_level",
+      "display_name": "Traffic Density",
+      "mae_increase_min": 0.026,
+      "std_min": 0.0041
+    },
+    {
+      "feature": "city_zone",
+      "display_name": "City Zone",
+      "mae_increase_min": 0.0083,
+      "std_min": 0.0012
+    },
+    {
+      "feature": "zone_prev_hour_order_count",
+      "display_name": "Zone Prev-Hour Volume",
+      "mae_increase_min": 0.0036,
+      "std_min": 0.0007
+    },
+    {
+      "feature": "traffic_severity_score",
+      "display_name": "Traffic Severity Score",
+      "mae_increase_min": 0.0032,
+      "std_min": 0.0008
+    },
+    {
+      "feature": "temperature_c",
+      "display_name": "Temperature (\u00b0C)",
+      "mae_increase_min": 0.0029,
+      "std_min": 0.0053
+    },
+    {
+      "feature": "estimated_prep_time_min",
+      "display_name": "Est. Preparation Time (min)",
+      "mae_increase_min": 0.0011,
+      "std_min": 0.0009
+    },
+    {
+      "feature": "zone_prev_hour_avg_delivery",
+      "display_name": "Zone Prev-Hour Avg Duration (min)",
+      "mae_increase_min": 0.0011,
+      "std_min": 0.0002
+    },
+    {
+      "feature": "order_hour",
+      "display_name": "Order Hour",
+      "mae_increase_min": 0.001,
+      "std_min": 0.0007
+    },
+    {
+      "feature": "hour_sin",
+      "display_name": "Time-of-Day Cyclical (Sin)",
+      "mae_increase_min": 0.0008,
+      "std_min": 0.0004
+    },
+    {
+      "feature": "hour_cos",
+      "display_name": "Time-of-Day Cyclical (Cos)",
+      "mae_increase_min": 0.0007,
+      "std_min": 0.0007
+    },
+    {
+      "feature": "prep_time_category",
+      "display_name": "Preparation Tier",
+      "mae_increase_min": 0.0007,
+      "std_min": 0.0001
+    },
+    {
+      "feature": "order_day",
+      "display_name": "Day of Week",
+      "mae_increase_min": -0.0,
+      "std_min": 0.0
+    },
+    {
+      "feature": "is_weekend",
+      "display_name": "Weekend Order",
+      "mae_increase_min": 0.0,
+      "std_min": 0.0
+    },
+    {
+      "feature": "order_type",
+      "display_name": "Order Category",
+      "mae_increase_min": -0.0001,
+      "std_min": 0.0001
+    },
+    {
+      "feature": "is_peak_hour",
+      "display_name": "Peak Hour Surge",
+      "mae_increase_min": -0.0002,
+      "std_min": 0.0002
+    },
+    {
+      "feature": "rider_experience_log",
+      "display_name": "Rider Experience (Log Orders)",
+      "mae_increase_min": -0.0009,
+      "std_min": 0.0013
+    },
+    {
+      "feature": "rider_hist_order_count",
+      "display_name": "Rider Completed Order Count",
+      "mae_increase_min": -0.0011,
+      "std_min": 0.0007
+    }
+  ]
+}

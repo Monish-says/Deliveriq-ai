@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img" aria-label="DeliverIQ AI Machine Learning Pipeline">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="560" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <g transform="translate(28, 20)">
+    <rect x="0" y="0" width="32" height="32" rx="8" fill="#0F172A"/>
+    <path d="M7 22L13 12L19 17L25 9" stroke="#38BDF8" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+    <circle cx="25" cy="9" r="2.4" fill="#10B981"/>
+    <text x="44" y="14" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Machine Learning &amp; Leakage-Safe Training Pipeline</text>
+    <text x="44" y="30" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" fill="#475569">Canonical PostgreSQL Extraction → Chronological 70/15/15 Split → 32 Pre-Acceptance Features → CatBoost + TreeSHAP</text>
+  </g>
+
+  <!-- Row 1: Ingestion -> Validation -> Chronological Split -> Causal Features -->
+  <rect x="28" y="80" width="242" height="140" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="28" y="80" width="242" height="30" rx="10" fill="#1E3A8A"/>
+  <text x="42" y="100" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">STEP 1 · INGESTION (500,000)</text>
+  <text x="42" y="130" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Public Zomato (38,129 valid)</text>
+  <text x="42" y="147" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">2022-02-11 → 2022-04-06 (835 missing dropped)</text>
+  <text x="42" y="170" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Seeded Synthetic (461,871)</text>
+  <text x="42" y="187" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">seed=42, 12 months, persistent riders/kitchens</text>
+  <text x="42" y="207" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#0284C7">Loaded to PostgreSQL historical_orders</text>
+
+  <rect x="298" y="80" width="242" height="140" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="298" y="80" width="242" height="30" rx="10" fill="#0284C7"/>
+  <text x="312" y="100" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">STEP 2 · CLEANING &amp; GEO-1</text>
+  <text x="312" y="130" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0F172A">• Resolve Excel time fractions &amp; rollovers</text>
+  <text x="312" y="148" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0F172A">• Separate raw_city_name &amp; urbanization</text>
+  <text x="312" y="166" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0F172A">• Assign 22 cities × 5 sectors (110 zones)</text>
+  <text x="312" y="184" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0F172A">• Keep natural missingness (sensor/rating)</text>
+  <text x="312" y="207" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#0284C7">fingerprint: 59027dc1225deb21</text>
+
+  <rect x="568" y="80" width="252" height="140" rx="10" fill="#FFFFFF" stroke="#34D399" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="568" y="80" width="252" height="30" rx="10" fill="#059669"/>
+  <text x="582" y="100" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">STEP 3 · CHRONOLOGICAL SPLIT</text>
+  <rect x="582" y="122" width="224" height="24" rx="4" fill="#ECFDF5"/>
+  <text x="590" y="138" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#065F46">Train (70%): 350,000 (Feb–Oct 2022)</text>
+  <rect x="582" y="152" width="224" height="24" rx="4" fill="#EFF6FF"/>
+  <text x="590" y="168" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#1E40AF">Val (15%): 75,000 (Oct–Dec 2022)</text>
+  <rect x="582" y="182" width="224" height="24" rx="4" fill="#FFF1F2" stroke="#FDA4AF"/>
+  <text x="590" y="198" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#9F1239">Sealed Test (15%): 75,000 (Isolated)</text>
+
+  <rect x="848" y="80" width="244" height="140" rx="10" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="848" y="80" width="244" height="30" rx="10" fill="#4F46E5"/>
+  <text x="862" y="100" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">STEP 4 · 32 CAUSAL FEATURES</text>
+  <text x="862" y="128" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0F172A">16 numeric · 7 engineered · 9 categorical</text>
+  <text x="862" y="146" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#475569">• distance_x_traffic, prep_plus_workload</text>
+  <text x="862" y="164" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#475569">• rider_hist_avg_20 (delivered_at &lt; pred)</text>
+  <text x="862" y="182" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#475569">• zone_prev_hour_avg_delivery</text>
+  <text x="862" y="207" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#E11D48">LeakageGuard blocks post-pickup cols</text>
+
+  <!-- Row 1 Arrows -->
+  <line x1="270" y1="150" x2="296" y2="150" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="540" y1="150" x2="566" y2="150" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="820" y1="150" x2="846" y2="150" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Row 2: Training -> Validation & Festival Shift -> Persistence -> Inference -->
+  <rect x="848" y="278" width="244" height="146" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="848" y="278" width="244" height="30" rx="10" fill="#0F172A"/>
+  <text x="862" y="298" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">STEP 5 · MODEL COMPARISON</text>
+  <text x="862" y="328" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#475569">Naive Median Baseline:   11.461 min MAE</text>
+  <text x="862" y="346" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#475569">Random Forest (n=80):     3.845 min MAE</text>
+  <rect x="858" y="356" width="224" height="28" rx="5" fill="#E0F2FE"/>
+  <text x="866" y="374" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#0369A1">CatBoost (MAE loss): 3.541 min MAE</text>
+  <text x="862" y="406" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">RMSE: 4.678 min · R²: 0.9030 · ±5m: 75.5%</text>
+
+  <rect x="568" y="278" width="252" height="146" rx="10" fill="#FFFFFF" stroke="#FBBF24" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="568" y="278" width="252" height="30" rx="10" fill="#D97706"/>
+  <text x="582" y="298" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">STEP 6 · SHIFT &amp; HOLD-OUT EVAL</text>
+  <text x="582" y="328" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0F172A">• Public Zomato Holdout (5,719 rows):</text>
+  <text x="590" y="344" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">CatBoost 3.811 min vs Baseline 7.771 min</text>
+  <text x="582" y="366" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0F172A">• Festival Distribution Shift:</text>
+  <text x="590" y="382" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">Normal 3.377m → Obs Fest 4.363m</text>
+  <text x="590" y="398" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#B45309">Stress Shift MAE: 10.182m (+6.805m)</text>
+  <text x="582" y="415" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#475569">Permutation importance (12k val rows)</text>
+
+  <rect x="298" y="278" width="242" height="146" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="298" y="278" width="242" height="30" rx="10" fill="#334155"/>
+  <text x="312" y="298" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">STEP 7 · MODEL PERSISTENCE</text>
+  <text x="312" y="328" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">artifacts/model_bundle.joblib</text>
+  <text x="312" y="346" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• Fitted CatBoost + Sklearn Pipeline</text>
+  <text x="312" y="363" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• Exact ordered MODEL_FEATURE_COLUMNS</text>
+  <text x="312" y="380" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• Calibrated residual quantiles (P15-P85)</text>
+  <text x="312" y="397" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• Training manifest &amp; city priors</text>
+  <text x="312" y="414" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#059669">Version: deliveriq-catboost-v1.1.0</text>
+
+  <rect x="28" y="278" width="242" height="146" rx="10" fill="#0F172A" filter="url(#shadow)"/>
+  <rect x="28" y="278" width="242" height="30" rx="10" fill="#0284C7"/>
+  <text x="42" y="298" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">STEP 8 · INFERENCE &amp; SUBMISSION</text>
+  <text x="42" y="328" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#FFFFFF">1. FastAPI /predict &amp; /explain</text>
+  <text x="42" y="346" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#CBD5E1">Identical preprocessing + TreeSHAP</text>
+  <text x="42" y="372" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#FFFFFF">2. Sealed-Test Validation</text>
+  <text x="42" y="390" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#CBD5E1">75,000 predictions verified (0 NaN, 0 dup)</text>
+  <text x="42" y="408" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#34D399">validate_submission.py PASSED</text>
+
+  <!-- Step 4 -> Step 5 -> Step 6 -> Step 7 -> Step 8 arrows -->
+  <line x1="970" y1="220" x2="970" y2="276" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="848" y1="351" x2="822" y2="351" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="568" y1="351" x2="542" y2="351" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="298" y1="351" x2="272" y2="351" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Sealed Test Isolation Banner -->
+  <rect x="28" y="454" width="1064" height="80" rx="10" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>
+  <text x="46" y="480" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#9F1239">SEALED TEST ISOLATION GUARANTEE (Test-Set Integrity)</text>
+  <text x="46" y="500" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#4C0519">• sealed_test_labels.parquet (and PostgreSQL split='sealed_test' targets) are physically excluded during train.py extraction and tuning.</text>
+  <text x="46" y="518" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#4C0519">• Inference for submissions/sealed_test_predictions.csv runs strictly on sealed_test_features.parquet and is validated by validate_submission.py.</text>
+</svg>

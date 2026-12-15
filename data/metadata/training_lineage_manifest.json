@@ -1,0 +1,11 @@
+{
+  "canonical_source": "postgresql",
+  "table": "historical_orders",
+  "extracted_at_utc": "2026-12-14T17:21:52.593180+00:00",
+  "total_db_rows": 500000,
+  "train_rows": 350000,
+  "val_rows": 75000,
+  "sealed_test_excluded_rows": 75000,
+  "dataset_fingerprint_sha256_16": "59027dc1225deb21",
+  "target_sum_db": 16461599.9
+}

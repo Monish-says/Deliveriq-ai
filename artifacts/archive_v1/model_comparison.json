@@ -1,0 +1,2058 @@
+{
+  "model_version": "deliveriq-catboost-v1.0.0",
+  "selected_model": "CatBoost",
+  "trained_at_utc": "2026-12-14T16:08:26.358962+00:00",
+  "training_config": {
+    "seed": 42,
+    "threads": 4,
+    "train_rows": 350000,
+    "val_rows": 75000,
+    "feature_count": 31,
+    "catboost_params": {
+      "iterations": 550,
+      "best_iteration": 548,
+      "learning_rate": 0.085,
+      "depth": 6,
+      "loss_function": "MAE"
+    },
+    "rf_params": {
+      "n_estimators": 100,
+      "max_depth": 16,
+      "min_samples_leaf": 8,
+      "max_samples": 100000
+    }
+  },
+  "split_summary": {
+    "total_records": 500000,
+    "train_count": 350000,
+    "val_count": 75000,
+    "sealed_test_count": 75000,
+    "sealed_test_pct": 15.0,
+    "train_start": "2022-02-11 00:06:23+05:30",
+    "train_end": "2022-10-10 06:42:51+05:30",
+    "val_start": "2022-10-10 06:50:31+05:30",
+    "val_end": "2022-12-06 21:43:13+05:30",
+    "sealed_test_start": "2022-12-06 21:43:18+05:30",
+    "sealed_test_end": "2023-01-31 23:59:05+05:30",
+    "train_public_count": 38129,
+    "train_synthetic_count": 311871
+  },
+  "model_comparison": [
+    {
+      "model": "Naive median baseline",
+      "train_seconds": 0.01,
+      "mae": 11.461,
+      "rmse": 15.3358,
+      "r2": -0.0427,
+      "medae": 9.0,
+      "within_5_min_pct": 29.27,
+      "within_10_min_pct": 54.91
+    },
+    {
+      "model": "Random Forest",
+      "train_seconds": 74.25,
+      "mae": 3.8464,
+      "rmse": 5.0172,
+      "r2": 0.8884,
+      "medae": 3.1234,
+      "within_5_min_pct": 71.71,
+      "within_10_min_pct": 95.49
+    },
+    {
+      "model": "CatBoost",
+      "train_seconds": 246.26,
+      "mae": 3.5445,
+      "rmse": 4.6816,
+      "r2": 0.9028,
+      "medae": 2.8688,
+      "within_5_min_pct": 75.59,
+      "within_10_min_pct": 96.73
+    }
+  ],
+  "public_zomato_chronological_check": {
+    "available": true,
+    "public_train_count": 26690,
+    "public_val_count": 5719,
+    "baseline_val_metrics": {
+      "mae": 7.7711,
+      "rmse": 9.6663,
+      "r2": -0.0092,
+      "medae": 7.0,
+      "within_5_min_pct": 40.58,
+      "within_10_min_pct": 71.32
+    },
+    "catboost_val_metrics": {
+      "mae": 3.8164,
+      "rmse": 4.9304,
+      "r2": 0.7375,
+      "medae": 3.1077,
+      "within_5_min_pct": 71.15,
+      "within_10_min_pct": 95.56
+    }
+  },
+  "error_by_zone": [
+    {
+      "group": "Indore - Semi-Urban",
+      "count": 41,
+      "avg_actual_min": 34.57,
+      "avg_predicted_min": 34.42,
+      "mae": 4.191,
+      "rmse": 5.144,
+      "mean_bias_min": 0.15
+    },
+    {
+      "group": "Ranchi - Semi-Urban",
+      "count": 63,
+      "avg_actual_min": 30.15,
+      "avg_predicted_min": 31.06,
+      "mae": 4.079,
+      "rmse": 5.452,
+      "mean_bias_min": -0.908
+    },
+    {
+      "group": "Coimbatore - Semi-Urban",
+      "count": 46,
+      "avg_actual_min": 27.95,
+      "avg_predicted_min": 27.06,
+      "mae": 3.985,
+      "rmse": 4.998,
+      "mean_bias_min": 0.888
+    },
+    {
+      "group": "Jaipur - Semi-Urban",
+      "count": 58,
+      "avg_actual_min": 31.67,
+      "avg_predicted_min": 30.89,
+      "mae": 3.97,
+      "rmse": 5.466,
+      "mean_bias_min": 0.771
+    },
+    {
+      "group": "Ludhiana - Semi-Urban",
+      "count": 68,
+      "avg_actual_min": 32.76,
+      "avg_predicted_min": 31.36,
+      "mae": 3.949,
+      "rmse": 5.129,
+      "mean_bias_min": 1.393
+    },
+    {
+      "group": "Agra - Semi-Urban",
+      "count": 66,
+      "avg_actual_min": 29.79,
+      "avg_predicted_min": 29.33,
+      "mae": 3.855,
+      "rmse": 5.143,
+      "mean_bias_min": 0.465
+    },
+    {
+      "group": "Kolkata - Semi-Urban",
+      "count": 49,
+      "avg_actual_min": 36.06,
+      "avg_predicted_min": 36.31,
+      "mae": 3.789,
+      "rmse": 5.143,
+      "mean_bias_min": -0.256
+    },
+    {
+      "group": "Mysuru - Semi-Urban",
+      "count": 56,
+      "avg_actual_min": 30.11,
+      "avg_predicted_min": 30.35,
+      "mae": 3.788,
+      "rmse": 4.721,
+      "mean_bias_min": -0.243
+    },
+    {
+      "group": "Prayagraj - Semi-Urban",
+      "count": 91,
+      "avg_actual_min": 31.34,
+      "avg_predicted_min": 31.74,
+      "mae": 3.778,
+      "rmse": 4.693,
+      "mean_bias_min": -0.394
+    },
+    {
+      "group": "Mysuru - Urban",
+      "count": 886,
+      "avg_actual_min": 29.67,
+      "avg_predicted_min": 29.36,
+      "mae": 3.744,
+      "rmse": 5.028,
+      "mean_bias_min": 0.316
+    },
+    {
+      "group": "Kolkata - Urban",
+      "count": 961,
+      "avg_actual_min": 35.16,
+      "avg_predicted_min": 34.66,
+      "mae": 3.683,
+      "rmse": 4.746,
+      "mean_bias_min": 0.497
+    },
+    {
+      "group": "Kolkata - Metropolitan",
+      "count": 4128,
+      "avg_actual_min": 34.78,
+      "avg_predicted_min": 34.37,
+      "mae": 3.667,
+      "rmse": 4.893,
+      "mean_bias_min": 0.408
+    },
+    {
+      "group": "Bhopal - Urban",
+      "count": 866,
+      "avg_actual_min": 30.78,
+      "avg_predicted_min": 30.42,
+      "mae": 3.666,
+      "rmse": 4.809,
+      "mean_bias_min": 0.363
+    },
+    {
+      "group": "Agra - Metropolitan",
+      "count": 1219,
+      "avg_actual_min": 30.83,
+      "avg_predicted_min": 29.81,
+      "mae": 3.652,
+      "rmse": 4.988,
+      "mean_bias_min": 1.016
+    },
+    {
+      "group": "Chennai - Urban",
+      "count": 961,
+      "avg_actual_min": 34.29,
+      "avg_predicted_min": 34.13,
+      "mae": 3.648,
+      "rmse": 4.678,
+      "mean_bias_min": 0.166
+    },
+    {
+      "group": "Surat - Urban",
+      "count": 641,
+      "avg_actual_min": 30.78,
+      "avg_predicted_min": 29.5,
+      "mae": 3.636,
+      "rmse": 4.973,
+      "mean_bias_min": 1.28
+    },
+    {
+      "group": "Kanpur - Urban",
+      "count": 699,
+      "avg_actual_min": 30.74,
+      "avg_predicted_min": 30.07,
+      "mae": 3.616,
+      "rmse": 4.767,
+      "mean_bias_min": 0.673
+    },
+    {
+      "group": "Vadodara - Urban",
+      "count": 675,
+      "avg_actual_min": 30.65,
+      "avg_predicted_min": 31.11,
+      "mae": 3.614,
+      "rmse": 4.747,
+      "mean_bias_min": -0.461
+    },
+    {
+      "group": "Mysuru - Metropolitan",
+      "count": 1231,
+      "avg_actual_min": 30.24,
+      "avg_predicted_min": 30.15,
+      "mae": 3.611,
+      "rmse": 4.775,
+      "mean_bias_min": 0.095
+    },
+    {
+      "group": "Jaipur - Urban",
+      "count": 636,
+      "avg_actual_min": 31.65,
+      "avg_predicted_min": 30.78,
+      "mae": 3.61,
+      "rmse": 4.728,
+      "mean_bias_min": 0.87
+    },
+    {
+      "group": "Kochi - Metropolitan",
+      "count": 1494,
+      "avg_actual_min": 33.16,
+      "avg_predicted_min": 32.98,
+      "mae": 3.608,
+      "rmse": 4.622,
+      "mean_bias_min": 0.176
+    },
+    {
+      "group": "Bhopal - Metropolitan",
+      "count": 1251,
+      "avg_actual_min": 30.92,
+      "avg_predicted_min": 30.54,
+      "mae": 3.606,
+      "rmse": 4.826,
+      "mean_bias_min": 0.373
+    },
+    {
+      "group": "Surat - Semi-Urban",
+      "count": 47,
+      "avg_actual_min": 29.81,
+      "avg_predicted_min": 28.96,
+      "mae": 3.605,
+      "rmse": 4.972,
+      "mean_bias_min": 0.847
+    },
+    {
+      "group": "Aurangabad - Urban",
+      "count": 933,
+      "avg_actual_min": 29.28,
+      "avg_predicted_min": 28.82,
+      "mae": 3.592,
+      "rmse": 4.866,
+      "mean_bias_min": 0.461
+    },
+    {
+      "group": "Prayagraj - Metropolitan",
+      "count": 1147,
+      "avg_actual_min": 30.56,
+      "avg_predicted_min": 30.55,
+      "mae": 3.587,
+      "rmse": 4.797,
+      "mean_bias_min": 0.011
+    }
+  ],
+  "error_by_traffic": [
+    {
+      "group": "Jam",
+      "count": 14897,
+      "avg_actual_min": 45.13,
+      "avg_predicted_min": 44.81,
+      "mae": 3.793,
+      "rmse": 4.973,
+      "mean_bias_min": 0.318
+    },
+    {
+      "group": "High",
+      "count": 16625,
+      "avg_actual_min": 36.61,
+      "avg_predicted_min": 36.3,
+      "mae": 3.603,
+      "rmse": 4.754,
+      "mean_bias_min": 0.306
+    },
+    {
+      "group": "Medium",
+      "count": 21363,
+      "avg_actual_min": 30.55,
+      "avg_predicted_min": 30.26,
+      "mae": 3.492,
+      "rmse": 4.6,
+      "mean_bias_min": 0.289
+    },
+    {
+      "group": "Low",
+      "count": 22115,
+      "avg_actual_min": 24.85,
+      "avg_predicted_min": 24.51,
+      "mae": 3.384,
+      "rmse": 4.499,
+      "mean_bias_min": 0.338
+    }
+  ],
+  "error_by_weather": [
+    {
+      "group": "Stormy",
+      "count": 3434,
+      "avg_actual_min": 40.04,
+      "avg_predicted_min": 39.76,
+      "mae": 3.654,
+      "rmse": 4.723,
+      "mean_bias_min": 0.277
+    },
+    {
+      "group": "Fog",
+      "count": 6358,
+      "avg_actual_min": 36.3,
+      "avg_predicted_min": 35.94,
+      "mae": 3.6,
+      "rmse": 4.709,
+      "mean_bias_min": 0.355
+    },
+    {
+      "group": "Rainy",
+      "count": 6332,
+      "avg_actual_min": 37.74,
+      "avg_predicted_min": 37.46,
+      "mae": 3.597,
+      "rmse": 4.757,
+      "mean_bias_min": 0.286
+    },
+    {
+      "group": "Cloudy",
+      "count": 16460,
+      "avg_actual_min": 32.43,
+      "avg_predicted_min": 32.14,
+      "mae": 3.55,
+      "rmse": 4.684,
+      "mean_bias_min": 0.282
+    },
+    {
+      "group": "Windy",
+      "count": 9004,
+      "avg_actual_min": 32.83,
+      "avg_predicted_min": 32.58,
+      "mae": 3.546,
+      "rmse": 4.689,
+      "mean_bias_min": 0.25
+    },
+    {
+      "group": "Sunny",
+      "count": 33412,
+      "avg_actual_min": 31.31,
+      "avg_predicted_min": 30.97,
+      "mae": 3.51,
+      "rmse": 4.654,
+      "mean_bias_min": 0.346
+    }
+  ],
+  "residual_histogram": [
+    {
+      "bin_label": "-25 to -22",
+      "bin_mid": -23.75,
+      "count": 0
+    },
+    {
+      "bin_label": "-22 to -20",
+      "bin_mid": -21.25,
+      "count": 3
+    },
+    {
+      "bin_label": "-20 to -18",
+      "bin_mid": -18.75,
+      "count": 5
+    },
+    {
+      "bin_label": "-18 to -15",
+      "bin_mid": -16.25,
+      "count": 30
+    },
+    {
+      "bin_label": "-15 to -12",
+      "bin_mid": -13.75,
+      "count": 124
+    },
+    {
+      "bin_label": "-12 to -10",
+      "bin_mid": -11.25,
+      "count": 525
+    },
+    {
+      "bin_label": "-10 to -8",
+      "bin_mid": -8.75,
+      "count": 1963
+    },
+    {
+      "bin_label": "-8 to -5",
+      "bin_mid": -6.25,
+      "count": 5598
+    },
+    {
+      "bin_label": "-5 to -2",
+      "bin_mid": -3.75,
+      "count": 11590
+    },
+    {
+      "bin_label": "-2 to +0",
+      "bin_mid": -1.25,
+      "count": 16921
+    },
+    {
+      "bin_label": "+0 to +2",
+      "bin_mid": 1.25,
+      "count": 16421
+    },
+    {
+      "bin_label": "+2 to +5",
+      "bin_mid": 3.75,
+      "count": 11764
+    },
+    {
+      "bin_label": "+5 to +8",
+      "bin_mid": 6.25,
+      "count": 6006
+    },
+    {
+      "bin_label": "+8 to +10",
+      "bin_mid": 8.75,
+      "count": 2286
+    },
+    {
+      "bin_label": "+10 to +12",
+      "bin_mid": 11.25,
+      "count": 792
+    },
+    {
+      "bin_label": "+12 to +15",
+      "bin_mid": 13.75,
+      "count": 313
+    },
+    {
+      "bin_label": "+15 to +18",
+      "bin_mid": 16.25,
+      "count": 220
+    },
+    {
+      "bin_label": "+18 to +20",
+      "bin_mid": 18.75,
+      "count": 186
+    },
+    {
+      "bin_label": "+20 to +22",
+      "bin_mid": 21.25,
+      "count": 129
+    },
+    {
+      "bin_label": "+22 to +25",
+      "bin_mid": 23.75,
+      "count": 124
+    }
+  ],
+  "actual_vs_predicted_sample": [
+    {
+      "order_id": "SYN-0208732",
+      "actual_min": 16.5,
+      "predicted_min": 19.2,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0036812",
+      "actual_min": 10.2,
+      "predicted_min": 11.78,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0240851",
+      "actual_min": 32.8,
+      "predicted_min": 33.87,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0320711",
+      "actual_min": 16.8,
+      "predicted_min": 22.86,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0149050",
+      "actual_min": 10.0,
+      "predicted_min": 12.48,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0306525",
+      "actual_min": 58.6,
+      "predicted_min": 58.3,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0174060",
+      "actual_min": 18.4,
+      "predicted_min": 13.97,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0268392",
+      "actual_min": 27.2,
+      "predicted_min": 31.43,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0158476",
+      "actual_min": 29.5,
+      "predicted_min": 26.09,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0411737",
+      "actual_min": 19.9,
+      "predicted_min": 18.05,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0270944",
+      "actual_min": 17.1,
+      "predicted_min": 18.11,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0204659",
+      "actual_min": 21.8,
+      "predicted_min": 26.2,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0273942",
+      "actual_min": 32.4,
+      "predicted_min": 35.08,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0369096",
+      "actual_min": 47.8,
+      "predicted_min": 40.68,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0343298",
+      "actual_min": 13.7,
+      "predicted_min": 17.22,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0189497",
+      "actual_min": 32.1,
+      "predicted_min": 27.28,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0421849",
+      "actual_min": 24.0,
+      "predicted_min": 27.78,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0259994",
+      "actual_min": 17.1,
+      "predicted_min": 18.99,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0098697",
+      "actual_min": 35.0,
+      "predicted_min": 40.07,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0184505",
+      "actual_min": 32.7,
+      "predicted_min": 36.48,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0431651",
+      "actual_min": 35.7,
+      "predicted_min": 38.84,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0045295",
+      "actual_min": 42.4,
+      "predicted_min": 38.79,
+      "traffic_level": "High",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0106885",
+      "actual_min": 33.1,
+      "predicted_min": 29.05,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0230397",
+      "actual_min": 42.9,
+      "predicted_min": 39.78,
+      "traffic_level": "Medium",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0308786",
+      "actual_min": 19.8,
+      "predicted_min": 21.48,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0358563",
+      "actual_min": 43.7,
+      "predicted_min": 42.94,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0268981",
+      "actual_min": 10.0,
+      "predicted_min": 11.92,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0297985",
+      "actual_min": 37.9,
+      "predicted_min": 33.55,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0017811",
+      "actual_min": 52.3,
+      "predicted_min": 49.33,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0270819",
+      "actual_min": 15.8,
+      "predicted_min": 14.4,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0058927",
+      "actual_min": 45.7,
+      "predicted_min": 46.92,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0299756",
+      "actual_min": 33.9,
+      "predicted_min": 33.27,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0061301",
+      "actual_min": 17.8,
+      "predicted_min": 14.65,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0335788",
+      "actual_min": 36.3,
+      "predicted_min": 31.8,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0239843",
+      "actual_min": 24.0,
+      "predicted_min": 24.0,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0117428",
+      "actual_min": 62.6,
+      "predicted_min": 61.47,
+      "traffic_level": "Medium",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0111207",
+      "actual_min": 15.3,
+      "predicted_min": 17.69,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0452145",
+      "actual_min": 30.2,
+      "predicted_min": 27.2,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0201795",
+      "actual_min": 23.3,
+      "predicted_min": 21.11,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0028201",
+      "actual_min": 25.0,
+      "predicted_min": 24.41,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0316856",
+      "actual_min": 15.8,
+      "predicted_min": 17.14,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0205405",
+      "actual_min": 36.0,
+      "predicted_min": 31.8,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0414013",
+      "actual_min": 44.1,
+      "predicted_min": 43.6,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0018827",
+      "actual_min": 20.7,
+      "predicted_min": 24.04,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0394577",
+      "actual_min": 16.3,
+      "predicted_min": 16.78,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0071648",
+      "actual_min": 27.5,
+      "predicted_min": 23.47,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0459677",
+      "actual_min": 34.1,
+      "predicted_min": 37.86,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0311622",
+      "actual_min": 20.6,
+      "predicted_min": 27.94,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0017452",
+      "actual_min": 29.7,
+      "predicted_min": 24.28,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0161909",
+      "actual_min": 51.2,
+      "predicted_min": 45.96,
+      "traffic_level": "Medium",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0080834",
+      "actual_min": 32.6,
+      "predicted_min": 37.18,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0324498",
+      "actual_min": 28.9,
+      "predicted_min": 23.93,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0069255",
+      "actual_min": 29.5,
+      "predicted_min": 30.43,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0186084",
+      "actual_min": 35.6,
+      "predicted_min": 35.46,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0327507",
+      "actual_min": 30.8,
+      "predicted_min": 31.62,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0376006",
+      "actual_min": 28.0,
+      "predicted_min": 26.3,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0077247",
+      "actual_min": 39.5,
+      "predicted_min": 45.11,
+      "traffic_level": "Low",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0044295",
+      "actual_min": 42.6,
+      "predicted_min": 35.17,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0008014",
+      "actual_min": 33.9,
+      "predicted_min": 34.05,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0152850",
+      "actual_min": 20.7,
+      "predicted_min": 21.5,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0327742",
+      "actual_min": 18.4,
+      "predicted_min": 18.88,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0219549",
+      "actual_min": 36.9,
+      "predicted_min": 40.05,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0222108",
+      "actual_min": 18.5,
+      "predicted_min": 20.15,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0297125",
+      "actual_min": 52.5,
+      "predicted_min": 52.01,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0287781",
+      "actual_min": 29.4,
+      "predicted_min": 29.28,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0385682",
+      "actual_min": 20.8,
+      "predicted_min": 20.7,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0308622",
+      "actual_min": 40.1,
+      "predicted_min": 37.4,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0014911",
+      "actual_min": 13.5,
+      "predicted_min": 13.76,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0046475",
+      "actual_min": 16.7,
+      "predicted_min": 18.13,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0383598",
+      "actual_min": 63.2,
+      "predicted_min": 57.87,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0389781",
+      "actual_min": 31.3,
+      "predicted_min": 33.37,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0143360",
+      "actual_min": 31.1,
+      "predicted_min": 28.03,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0285057",
+      "actual_min": 25.7,
+      "predicted_min": 25.87,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0234290",
+      "actual_min": 46.4,
+      "predicted_min": 45.14,
+      "traffic_level": "Medium",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0315961",
+      "actual_min": 10.9,
+      "predicted_min": 10.93,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0251829",
+      "actual_min": 34.9,
+      "predicted_min": 37.49,
+      "traffic_level": "High",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0093633",
+      "actual_min": 61.2,
+      "predicted_min": 70.19,
+      "traffic_level": "Jam",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0340062",
+      "actual_min": 36.0,
+      "predicted_min": 30.1,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0096727",
+      "actual_min": 12.3,
+      "predicted_min": 20.78,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0197308",
+      "actual_min": 10.0,
+      "predicted_min": 11.35,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0348315",
+      "actual_min": 27.8,
+      "predicted_min": 19.32,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0034253",
+      "actual_min": 44.2,
+      "predicted_min": 48.87,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0300006",
+      "actual_min": 36.4,
+      "predicted_min": 31.16,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0118049",
+      "actual_min": 60.5,
+      "predicted_min": 44.66,
+      "traffic_level": "Jam",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0410828",
+      "actual_min": 24.6,
+      "predicted_min": 25.96,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0056694",
+      "actual_min": 41.3,
+      "predicted_min": 40.28,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0379956",
+      "actual_min": 44.2,
+      "predicted_min": 44.23,
+      "traffic_level": "Jam",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0307533",
+      "actual_min": 23.9,
+      "predicted_min": 29.08,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0281213",
+      "actual_min": 53.5,
+      "predicted_min": 55.55,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0290624",
+      "actual_min": 58.4,
+      "predicted_min": 54.65,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0199908",
+      "actual_min": 25.8,
+      "predicted_min": 22.66,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0427344",
+      "actual_min": 32.3,
+      "predicted_min": 32.07,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0088026",
+      "actual_min": 19.0,
+      "predicted_min": 20.83,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0236687",
+      "actual_min": 19.5,
+      "predicted_min": 20.85,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0065033",
+      "actual_min": 19.3,
+      "predicted_min": 19.97,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0242993",
+      "actual_min": 29.8,
+      "predicted_min": 25.24,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0190317",
+      "actual_min": 34.9,
+      "predicted_min": 34.67,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0246620",
+      "actual_min": 19.8,
+      "predicted_min": 15.69,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0198856",
+      "actual_min": 10.0,
+      "predicted_min": 11.08,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0165773",
+      "actual_min": 47.4,
+      "predicted_min": 46.87,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0385905",
+      "actual_min": 30.3,
+      "predicted_min": 38.37,
+      "traffic_level": "Low",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0265948",
+      "actual_min": 37.7,
+      "predicted_min": 32.79,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0047574",
+      "actual_min": 32.3,
+      "predicted_min": 29.32,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0027903",
+      "actual_min": 35.1,
+      "predicted_min": 38.58,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0289617",
+      "actual_min": 10.0,
+      "predicted_min": 14.03,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0389892",
+      "actual_min": 22.5,
+      "predicted_min": 26.21,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0158924",
+      "actual_min": 32.7,
+      "predicted_min": 30.06,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0058165",
+      "actual_min": 30.2,
+      "predicted_min": 22.42,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0432281",
+      "actual_min": 20.2,
+      "predicted_min": 23.98,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0075023",
+      "actual_min": 22.2,
+      "predicted_min": 18.21,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0429627",
+      "actual_min": 25.1,
+      "predicted_min": 24.13,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0046764",
+      "actual_min": 29.9,
+      "predicted_min": 26.19,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0457437",
+      "actual_min": 22.2,
+      "predicted_min": 25.35,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0382098",
+      "actual_min": 45.5,
+      "predicted_min": 44.7,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0357806",
+      "actual_min": 16.4,
+      "predicted_min": 18.78,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0262048",
+      "actual_min": 32.8,
+      "predicted_min": 35.32,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0047502",
+      "actual_min": 15.1,
+      "predicted_min": 20.99,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0386042",
+      "actual_min": 30.2,
+      "predicted_min": 29.92,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0247914",
+      "actual_min": 20.8,
+      "predicted_min": 23.48,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0063484",
+      "actual_min": 39.7,
+      "predicted_min": 38.88,
+      "traffic_level": "High",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0223785",
+      "actual_min": 54.2,
+      "predicted_min": 50.58,
+      "traffic_level": "Jam",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0100718",
+      "actual_min": 35.8,
+      "predicted_min": 36.13,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0277534",
+      "actual_min": 14.3,
+      "predicted_min": 16.55,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0375327",
+      "actual_min": 10.0,
+      "predicted_min": 14.78,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0038876",
+      "actual_min": 69.5,
+      "predicted_min": 58.18,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0255843",
+      "actual_min": 18.7,
+      "predicted_min": 21.9,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0259277",
+      "actual_min": 29.4,
+      "predicted_min": 27.77,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0376200",
+      "actual_min": 26.2,
+      "predicted_min": 31.47,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0135547",
+      "actual_min": 25.2,
+      "predicted_min": 31.32,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0340590",
+      "actual_min": 12.7,
+      "predicted_min": 14.33,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0430148",
+      "actual_min": 70.4,
+      "predicted_min": 75.06,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0369330",
+      "actual_min": 24.3,
+      "predicted_min": 24.76,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0042505",
+      "actual_min": 26.6,
+      "predicted_min": 20.09,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0203484",
+      "actual_min": 41.6,
+      "predicted_min": 44.58,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0199338",
+      "actual_min": 23.0,
+      "predicted_min": 25.95,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0418533",
+      "actual_min": 25.5,
+      "predicted_min": 30.27,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0074716",
+      "actual_min": 36.3,
+      "predicted_min": 32.01,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0422954",
+      "actual_min": 19.6,
+      "predicted_min": 23.5,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0167712",
+      "actual_min": 25.1,
+      "predicted_min": 28.18,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0158164",
+      "actual_min": 21.1,
+      "predicted_min": 18.1,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0144221",
+      "actual_min": 18.6,
+      "predicted_min": 22.28,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0102858",
+      "actual_min": 22.0,
+      "predicted_min": 24.79,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0363423",
+      "actual_min": 18.9,
+      "predicted_min": 21.66,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0415024",
+      "actual_min": 36.2,
+      "predicted_min": 38.05,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0173458",
+      "actual_min": 34.9,
+      "predicted_min": 34.18,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0429111",
+      "actual_min": 15.9,
+      "predicted_min": 19.05,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0083746",
+      "actual_min": 55.7,
+      "predicted_min": 58.29,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0055423",
+      "actual_min": 46.0,
+      "predicted_min": 46.04,
+      "traffic_level": "Jam",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0069162",
+      "actual_min": 31.5,
+      "predicted_min": 35.21,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0366222",
+      "actual_min": 48.8,
+      "predicted_min": 49.53,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0199711",
+      "actual_min": 40.7,
+      "predicted_min": 31.81,
+      "traffic_level": "Low",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0391039",
+      "actual_min": 25.8,
+      "predicted_min": 32.24,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0347837",
+      "actual_min": 57.8,
+      "predicted_min": 57.23,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0060980",
+      "actual_min": 53.1,
+      "predicted_min": 45.19,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0116579",
+      "actual_min": 37.6,
+      "predicted_min": 34.76,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0057329",
+      "actual_min": 21.5,
+      "predicted_min": 23.65,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0290961",
+      "actual_min": 20.3,
+      "predicted_min": 19.92,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0186591",
+      "actual_min": 24.3,
+      "predicted_min": 21.77,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0194939",
+      "actual_min": 29.1,
+      "predicted_min": 29.88,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0219919",
+      "actual_min": 25.0,
+      "predicted_min": 30.53,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0442437",
+      "actual_min": 48.9,
+      "predicted_min": 43.71,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0084079",
+      "actual_min": 29.4,
+      "predicted_min": 22.5,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0454231",
+      "actual_min": 10.0,
+      "predicted_min": 11.07,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0218534",
+      "actual_min": 29.5,
+      "predicted_min": 33.89,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0229371",
+      "actual_min": 65.8,
+      "predicted_min": 67.65,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0015710",
+      "actual_min": 53.8,
+      "predicted_min": 63.03,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0417236",
+      "actual_min": 49.8,
+      "predicted_min": 54.54,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0255717",
+      "actual_min": 27.1,
+      "predicted_min": 27.74,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0004021",
+      "actual_min": 18.1,
+      "predicted_min": 21.31,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0258622",
+      "actual_min": 23.8,
+      "predicted_min": 21.07,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0379882",
+      "actual_min": 94.8,
+      "predicted_min": 86.74,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0257796",
+      "actual_min": 21.8,
+      "predicted_min": 21.08,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0440652",
+      "actual_min": 23.9,
+      "predicted_min": 25.39,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0173177",
+      "actual_min": 58.9,
+      "predicted_min": 58.08,
+      "traffic_level": "High",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0216008",
+      "actual_min": 33.5,
+      "predicted_min": 32.7,
+      "traffic_level": "Jam",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0067358",
+      "actual_min": 50.3,
+      "predicted_min": 46.11,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0082714",
+      "actual_min": 18.3,
+      "predicted_min": 19.71,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0106975",
+      "actual_min": 28.0,
+      "predicted_min": 31.11,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0207914",
+      "actual_min": 37.7,
+      "predicted_min": 37.73,
+      "traffic_level": "Low",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0006894",
+      "actual_min": 36.2,
+      "predicted_min": 39.97,
+      "traffic_level": "High",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0356100",
+      "actual_min": 23.9,
+      "predicted_min": 20.32,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0185007",
+      "actual_min": 34.0,
+      "predicted_min": 30.55,
+      "traffic_level": "Jam",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0313626",
+      "actual_min": 34.6,
+      "predicted_min": 30.32,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0443777",
+      "actual_min": 16.4,
+      "predicted_min": 16.86,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0119125",
+      "actual_min": 34.1,
+      "predicted_min": 16.18,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0145986",
+      "actual_min": 12.0,
+      "predicted_min": 14.07,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0257919",
+      "actual_min": 42.7,
+      "predicted_min": 43.16,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0390871",
+      "actual_min": 21.4,
+      "predicted_min": 18.42,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0325913",
+      "actual_min": 36.4,
+      "predicted_min": 37.51,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0133214",
+      "actual_min": 32.8,
+      "predicted_min": 32.45,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0149492",
+      "actual_min": 24.1,
+      "predicted_min": 28.06,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0222753",
+      "actual_min": 31.9,
+      "predicted_min": 40.66,
+      "traffic_level": "High",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0292104",
+      "actual_min": 21.9,
+      "predicted_min": 23.9,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0317263",
+      "actual_min": 26.8,
+      "predicted_min": 25.04,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0007194",
+      "actual_min": 17.1,
+      "predicted_min": 20.05,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0311744",
+      "actual_min": 21.4,
+      "predicted_min": 19.97,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0077378",
+      "actual_min": 15.8,
+      "predicted_min": 17.93,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0306886",
+      "actual_min": 37.5,
+      "predicted_min": 39.31,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0343600",
+      "actual_min": 10.0,
+      "predicted_min": 17.91,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0455419",
+      "actual_min": 38.6,
+      "predicted_min": 36.23,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0007401",
+      "actual_min": 45.4,
+      "predicted_min": 44.42,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0169746",
+      "actual_min": 19.3,
+      "predicted_min": 23.06,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0373029",
+      "actual_min": 51.8,
+      "predicted_min": 54.45,
+      "traffic_level": "High",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0293955",
+      "actual_min": 35.2,
+      "predicted_min": 35.97,
+      "traffic_level": "Low",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0050870",
+      "actual_min": 63.5,
+      "predicted_min": 67.01,
+      "traffic_level": "High",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0121892",
+      "actual_min": 90.5,
+      "predicted_min": 82.85,
+      "traffic_level": "Jam",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0088142",
+      "actual_min": 20.1,
+      "predicted_min": 21.87,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0069059",
+      "actual_min": 46.4,
+      "predicted_min": 52.58,
+      "traffic_level": "Jam",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0135813",
+      "actual_min": 31.3,
+      "predicted_min": 26.99,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0364159",
+      "actual_min": 62.9,
+      "predicted_min": 55.11,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0273213",
+      "actual_min": 34.2,
+      "predicted_min": 30.4,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0172069",
+      "actual_min": 26.6,
+      "predicted_min": 25.44,
+      "traffic_level": "High",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0251685",
+      "actual_min": 22.9,
+      "predicted_min": 18.11,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0051205",
+      "actual_min": 26.9,
+      "predicted_min": 32.12,
+      "traffic_level": "Low",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0024614",
+      "actual_min": 30.5,
+      "predicted_min": 37.55,
+      "traffic_level": "Jam",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0355387",
+      "actual_min": 26.4,
+      "predicted_min": 23.36,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0176525",
+      "actual_min": 26.8,
+      "predicted_min": 33.29,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0158878",
+      "actual_min": 26.0,
+      "predicted_min": 33.85,
+      "traffic_level": "Jam",
+      "is_festival": true
+    },
+    {
+      "order_id": "SYN-0425621",
+      "actual_min": 19.3,
+      "predicted_min": 21.58,
+      "traffic_level": "Medium",
+      "is_festival": false
+    },
+    {
+      "order_id": "SYN-0068877",
+      "actual_min": 47.1,
+      "predicted_min": 45.97,
+      "traffic_level": "Medium",
+      "is_festival": false
+    }
+  ]
+}

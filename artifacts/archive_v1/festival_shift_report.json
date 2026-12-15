@@ -1,0 +1,305 @@
+{
+  "normal_condition_mae": 3.3792,
+  "normal_condition_metrics": {
+    "mae": 3.3792,
+    "rmse": 4.4284,
+    "r2": 0.882,
+    "medae": 2.7757,
+    "within_5_min_pct": 77.38,
+    "within_10_min_pct": 97.63
+  },
+  "observed_festival_metrics": {
+    "mae": 4.3706,
+    "rmse": 5.6219,
+    "r2": 0.8605,
+    "medae": 3.5931,
+    "within_5_min_pct": 64.89,
+    "within_10_min_pct": 92.9
+  },
+  "simulated_festival_shift_metrics": {
+    "mae": 10.1326,
+    "rmse": 11.6154,
+    "r2": 0.2501,
+    "medae": 9.841,
+    "within_5_min_pct": 20.53,
+    "within_10_min_pct": 51.2
+  },
+  "combined_festival_metrics": {
+    "mae": 6.4207,
+    "rmse": 8.2682,
+    "r2": 0.7037,
+    "medae": 5.1191,
+    "within_5_min_pct": 49.11,
+    "within_10_min_pct": 78.07
+  },
+  "mae_delta_observed_festival": 0.9914,
+  "mae_delta_simulated_shift": 6.7534,
+  "mae_delta_combined_festival": 3.0415,
+  "error_by_distance_normal": [
+    {
+      "group": "12+ km",
+      "count": 1513,
+      "avg_actual_min": 46.86,
+      "avg_predicted_min": 46.46,
+      "mae": 3.473,
+      "rmse": 4.507,
+      "mean_bias_min": 0.395
+    },
+    {
+      "group": "7-12 km",
+      "count": 3229,
+      "avg_actual_min": 33.21,
+      "avg_predicted_min": 32.98,
+      "mae": 3.463,
+      "rmse": 4.556,
+      "mean_bias_min": 0.236
+    },
+    {
+      "group": "3-7 km",
+      "count": 4195,
+      "avg_actual_min": 24.6,
+      "avg_predicted_min": 24.32,
+      "mae": 3.351,
+      "rmse": 4.389,
+      "mean_bias_min": 0.278
+    },
+    {
+      "group": "0-3 km",
+      "count": 1063,
+      "avg_actual_min": 18.93,
+      "avg_predicted_min": 18.65,
+      "mae": 3.103,
+      "rmse": 4.062,
+      "mean_bias_min": 0.286
+    }
+  ],
+  "error_by_distance_festival": [
+    {
+      "group": "12+ km",
+      "count": 2491,
+      "avg_actual_min": 66.09,
+      "avg_predicted_min": 70.47,
+      "mae": 7.444,
+      "rmse": 9.713,
+      "mean_bias_min": -4.377
+    },
+    {
+      "group": "7-12 km",
+      "count": 5570,
+      "avg_actual_min": 50.4,
+      "avg_predicted_min": 53.96,
+      "mae": 6.701,
+      "rmse": 8.613,
+      "mean_bias_min": -3.558
+    },
+    {
+      "group": "3-7 km",
+      "count": 6963,
+      "avg_actual_min": 40.23,
+      "avg_predicted_min": 43.19,
+      "mae": 6.052,
+      "rmse": 7.697,
+      "mean_bias_min": -2.956
+    },
+    {
+      "group": "0-3 km",
+      "count": 1840,
+      "avg_actual_min": 33.52,
+      "avg_predicted_min": 36.07,
+      "mae": 5.58,
+      "rmse": 7.077,
+      "mean_bias_min": -2.544
+    }
+  ],
+  "error_by_traffic_normal": [
+    {
+      "group": "Jam",
+      "count": 1512,
+      "avg_actual_min": 39.95,
+      "avg_predicted_min": 39.47,
+      "mae": 3.614,
+      "rmse": 4.764,
+      "mean_bias_min": 0.481
+    },
+    {
+      "group": "High",
+      "count": 2136,
+      "avg_actual_min": 33.9,
+      "avg_predicted_min": 33.67,
+      "mae": 3.452,
+      "rmse": 4.528,
+      "mean_bias_min": 0.231
+    },
+    {
+      "group": "Medium",
+      "count": 3098,
+      "avg_actual_min": 28.91,
+      "avg_predicted_min": 28.73,
+      "mae": 3.325,
+      "rmse": 4.281,
+      "mean_bias_min": 0.183
+    },
+    {
+      "group": "Low",
+      "count": 3254,
+      "avg_actual_min": 24.31,
+      "avg_predicted_min": 23.98,
+      "mae": 3.274,
+      "rmse": 4.338,
+      "mean_bias_min": 0.322
+    }
+  ],
+  "error_by_traffic_festival": [
+    {
+      "group": "Medium",
+      "count": 4039,
+      "avg_actual_min": 39.47,
+      "avg_predicted_min": 44.18,
+      "mae": 7.219,
+      "rmse": 9.073,
+      "mean_bias_min": -4.709
+    },
+    {
+      "group": "High",
+      "count": 4645,
+      "avg_actual_min": 45.05,
+      "avg_predicted_min": 49.07,
+      "mae": 6.711,
+      "rmse": 8.595,
+      "mean_bias_min": -4.022
+    },
+    {
+      "group": "Jam",
+      "count": 7244,
+      "avg_actual_min": 52.69,
+      "avg_predicted_min": 55.27,
+      "mae": 6.05,
+      "rmse": 7.846,
+      "mean_bias_min": -2.578
+    },
+    {
+      "group": "Low",
+      "count": 936,
+      "avg_actual_min": 39.31,
+      "avg_predicted_min": 38.89,
+      "mae": 4.399,
+      "rmse": 5.785,
+      "mean_bias_min": 0.422
+    }
+  ],
+  "error_by_zone_festival": [
+    {
+      "group": "Jaipur - Semi-Urban",
+      "count": 14,
+      "avg_actual_min": 41.49,
+      "avg_predicted_min": 45.89,
+      "mae": 10.832,
+      "rmse": 12.622,
+      "mean_bias_min": -4.408
+    },
+    {
+      "group": "Mumbai - Semi-Urban",
+      "count": 13,
+      "avg_actual_min": 49.32,
+      "avg_predicted_min": 50.57,
+      "mae": 8.18,
+      "rmse": 10.041,
+      "mean_bias_min": -1.248
+    },
+    {
+      "group": "Indore - Semi-Urban",
+      "count": 16,
+      "avg_actual_min": 48.34,
+      "avg_predicted_min": 52.99,
+      "mae": 8.112,
+      "rmse": 9.818,
+      "mean_bias_min": -4.649
+    },
+    {
+      "group": "Coimbatore - Semi-Urban",
+      "count": 11,
+      "avg_actual_min": 43.95,
+      "avg_predicted_min": 46.15,
+      "mae": 8.042,
+      "rmse": 9.881,
+      "mean_bias_min": -2.196
+    },
+    {
+      "group": "Kochi - Semi-Urban",
+      "count": 7,
+      "avg_actual_min": 43.23,
+      "avg_predicted_min": 48.55,
+      "mae": 8.004,
+      "rmse": 10.176,
+      "mean_bias_min": -5.32
+    },
+    {
+      "group": "Kolkata - Semi-Urban",
+      "count": 13,
+      "avg_actual_min": 48.6,
+      "avg_predicted_min": 52.63,
+      "mae": 7.692,
+      "rmse": 9.127,
+      "mean_bias_min": -4.032
+    },
+    {
+      "group": "Prayagraj - Semi-Urban",
+      "count": 22,
+      "avg_actual_min": 44.97,
+      "avg_predicted_min": 50.69,
+      "mae": 7.374,
+      "rmse": 9.756,
+      "mean_bias_min": -5.721
+    },
+    {
+      "group": "Ranchi - Semi-Urban",
+      "count": 16,
+      "avg_actual_min": 40.44,
+      "avg_predicted_min": 46.42,
+      "mae": 7.274,
+      "rmse": 9.717,
+      "mean_bias_min": -5.986
+    },
+    {
+      "group": "Bengaluru - Urban",
+      "count": 243,
+      "avg_actual_min": 49.64,
+      "avg_predicted_min": 53.63,
+      "mae": 7.202,
+      "rmse": 9.247,
+      "mean_bias_min": -3.989
+    },
+    {
+      "group": "Hyderabad - Semi-Urban",
+      "count": 19,
+      "avg_actual_min": 48.8,
+      "avg_predicted_min": 53.34,
+      "mae": 7.007,
+      "rmse": 9.465,
+      "mean_bias_min": -4.545
+    },
+    {
+      "group": "Ludhiana - Semi-Urban",
+      "count": 17,
+      "avg_actual_min": 48.58,
+      "avg_predicted_min": 50.51,
+      "mae": 6.978,
+      "rmse": 8.987,
+      "mean_bias_min": -1.934
+    },
+    {
+      "group": "Goa - Metropolitan",
+      "count": 207,
+      "avg_actual_min": 41.75,
+      "avg_predicted_min": 46.3,
+      "mae": 6.941,
+      "rmse": 8.655,
+      "mean_bias_min": -4.544
+    }
+  ],
+  "counts": {
+    "observed_validation_normal": 10000,
+    "observed_validation_festival": 10864,
+    "synthetic_festival_stress_shift": 6000
+  }
+}

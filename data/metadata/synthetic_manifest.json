@@ -1,0 +1,11 @@
+{
+  "generated_at_utc": "2026-12-14T15:45:48.674727+00:00",
+  "scale": "full",
+  "seed": 42,
+  "target_total_rows": 500000,
+  "synthetic_rows": 461871,
+  "public_valid_estimate": 38129,
+  "date_min": "2022-02-11 00:04:57+05:30",
+  "date_max": "2023-01-31 23:58:38+05:30",
+  "output_path": "data\\raw\\synthetic_orders.parquet"
+}

@@ -1,0 +1,194 @@
+{
+  "benchmarked_at_utc": "2026-12-14T17:21:32.838893+00:00",
+  "sql_source": "sql/query_benchmarks.sql",
+  "total_rows": 500000,
+  "sample_rider": "SYN-MUM-RDR0394",
+  "comparisons": [
+    {
+      "query": "q1_zone_month_aggregation",
+      "before_ms": 31.932,
+      "after_ms": 3.207,
+      "speedup_x": 9.96,
+      "before_nodes": [
+        "Aggregate",
+        "Seq Scan"
+      ],
+      "after_nodes": [
+        "Aggregate",
+        "Bitmap Heap Scan",
+        "Bitmap Index Scan"
+      ],
+      "indexes_selected": [
+        "historical_orders_2022_10_city_zone_delivered_at_idx"
+      ],
+      "partitions_touched_after": [
+        "historical_orders_2022_10"
+      ]
+    },
+    {
+      "query": "q2_rider_asof_history",
+      "before_ms": 3346.263,
+      "after_ms": 1.607,
+      "speedup_x": 2082.3,
+      "before_nodes": [
+        "Aggregate",
+        "Append",
+        "Limit",
+        "Seq Scan",
+        "Sort"
+      ],
+      "after_nodes": [
+        "Aggregate",
+        "Bitmap Heap Scan",
+        "Bitmap Index Scan",
+        "Index Scan",
+        "Limit",
+        "Merge Append"
+      ],
+      "indexes_selected": [
+        "historical_orders_2022_02_rider_id_delivered_at_order_id_idx",
+        "historical_orders_2022_03_rider_id_delivered_at_order_id_idx",
+        "historical_orders_2022_04_rider_id_delivered_at_order_id_idx",
+        "historical_orders_2022_05_rider_id_delivered_at_order_id_idx",
+        "historical_orders_2022_06_rider_id_delivered_at_order_id_idx",
+        "historical_orders_2022_07_rider_id_delivered_at_order_id_idx",
+        "historical_orders_2022_08_rider_id_delivered_at_order_id_idx",
+        "historical_orders_2022_09_rider_id_delivered_at_order_id_idx",
+        "historical_orders_2022_10_rider_id_delivered_at_order_id_idx",
+        "historical_orders_2022_11_rider_id_delivered_at_order_id_idx",
+        "historical_orders_2022_12_rider_id_delivered_at_order_id_idx",
+        "historical_orders_2023_01_rider_id_delivered_at_order_id_idx",
+        "historical_orders_default_rider_id_delivered_at_order_id_idx"
+      ],
+      "partitions_touched_after": [
+        "historical_orders_2022_02",
+        "historical_orders_2022_03",
+        "historical_orders_2022_04",
+        "historical_orders_2022_05",
+        "historical_orders_2022_06",
+        "historical_orders_2022_07",
+        "historical_orders_2022_08",
+        "historical_orders_2022_09",
+        "historical_orders_2022_10",
+        "historical_orders_2022_11",
+        "historical_orders_2022_12",
+        "historical_orders_2023_01",
+        "historical_orders_default"
+      ]
+    },
+    {
+      "query": "q3_zone_prev_hour_scan",
+      "before_ms": 130.616,
+      "after_ms": 0.565,
+      "speedup_x": 231.18,
+      "before_nodes": [
+        "Aggregate",
+        "Append",
+        "Gather",
+        "Seq Scan"
+      ],
+      "after_nodes": [
+        "Aggregate",
+        "Append",
+        "Index Scan",
+        "Seq Scan"
+      ],
+      "indexes_selected": [
+        "historical_orders_2022_02_city_zone_delivered_at_idx",
+        "historical_orders_2022_03_city_zone_delivered_at_idx",
+        "historical_orders_2022_04_city_zone_delivered_at_idx",
+        "historical_orders_2022_05_city_zone_delivered_at_idx",
+        "historical_orders_2022_06_city_zone_delivered_at_idx",
+        "historical_orders_2022_07_city_zone_delivered_at_idx",
+        "historical_orders_2022_08_city_zone_delivered_at_idx",
+        "historical_orders_2022_09_city_zone_delivered_at_idx",
+        "historical_orders_2022_10_city_zone_delivered_at_idx",
+        "historical_orders_2022_11_city_zone_delivered_at_idx",
+        "historical_orders_2022_12_city_zone_delivered_at_idx",
+        "historical_orders_2023_01_city_zone_delivered_at_idx"
+      ],
+      "partitions_touched_after": [
+        "historical_orders_2022_02",
+        "historical_orders_2022_03",
+        "historical_orders_2022_04",
+        "historical_orders_2022_05",
+        "historical_orders_2022_06",
+        "historical_orders_2022_07",
+        "historical_orders_2022_08",
+        "historical_orders_2022_09",
+        "historical_orders_2022_10",
+        "historical_orders_2022_11",
+        "historical_orders_2022_12",
+        "historical_orders_2023_01",
+        "historical_orders_default"
+      ]
+    }
+  ],
+  "partition_stats": [
+    {
+      "partition_name": "historical_orders_2022_02",
+      "size_mb": 41.8,
+      "approx_rows": 27804
+    },
+    {
+      "partition_name": "historical_orders_2022_03",
+      "size_mb": 102.29,
+      "approx_rows": 68586
+    },
+    {
+      "partition_name": "historical_orders_2022_04",
+      "size_mb": 63.86,
+      "approx_rows": 42542
+    },
+    {
+      "partition_name": "historical_orders_2022_05",
+      "size_mb": 60.2,
+      "approx_rows": 39834
+    },
+    {
+      "partition_name": "historical_orders_2022_06",
+      "size_mb": 55.42,
+      "approx_rows": 36723
+    },
+    {
+      "partition_name": "historical_orders_2022_07",
+      "size_mb": 58.27,
+      "approx_rows": 38638
+    },
+    {
+      "partition_name": "historical_orders_2022_08",
+      "size_mb": 65.94,
+      "approx_rows": 43021
+    },
+    {
+      "partition_name": "historical_orders_2022_09",
+      "size_mb": 58.04,
+      "approx_rows": 38282
+    },
+    {
+      "partition_name": "historical_orders_2022_10",
+      "size_mb": 68.72,
+      "approx_rows": 45332
+    },
+    {
+      "partition_name": "historical_orders_2022_11",
+      "size_mb": 55.6,
+      "approx_rows": 36963
+    },
+    {
+      "partition_name": "historical_orders_2022_12",
+      "size_mb": 63.99,
+      "approx_rows": 41440
+    },
+    {
+      "partition_name": "historical_orders_2023_01",
+      "size_mb": 63.08,
+      "approx_rows": 40835
+    },
+    {
+      "partition_name": "historical_orders_default",
+      "size_mb": 0.09,
+      "approx_rows": 0
+    }
+  ]
+}
