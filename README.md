@@ -64,7 +64,7 @@ DeliverIQ AI predicts end-to-end food delivery time at the moment of order accep
 
 <p align="center">
   <b>Delivery Prediction</b><br/>
-  <img src="./docs/screenshots/delivery-prediction.jpeg" alt="Delivery Prediction" width="880"/>
+  <img src="./docs/screenshots/delivery-preddiction.jpeg" alt="Delivery Prediction" width="880"/>
 </p>
 
 <p align="center">
