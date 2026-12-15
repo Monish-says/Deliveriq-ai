@@ -48,7 +48,7 @@
   <text x="530" y="188" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#CBD5E1">• CatBoost deliveriq-catboost-v1.1.0</text>
   <text x="530" y="206" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#CBD5E1">• TreeSHAP + SimulationStore</text>
   <text x="530" y="226" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#34D399">• Env secrets isolated server-side only</text>
-  <text x="530" y="246" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#94A3B8">Auto-deploys via GitLab main commits</text>
+  <text x="530" y="246" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#94A3B8">Containerized Python 3.12 runtime</text>
 
   <!-- Neon DB -->
   <rect x="836" y="76" width="256" height="122" rx="10" fill="#FFFFFF" stroke="#34D399" stroke-width="1.5" filter="url(#shadow)"/>
@@ -68,12 +68,12 @@
   <text x="850" y="316" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#D97706">• TomTom Flow (optional / Simulated)</text>
   <text x="850" y="336" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#475569">Health probes surfaced in System Status</text>
 
-  <!-- Git Sources Footer -->
+  <!-- Configuration & Security Footer -->
   <rect x="28" y="382" width="1064" height="106" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
-  <text x="48" y="408" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">DUAL-REMOTE GIT WORKFLOW (PRESERVES DEPLOYMENT PIPELINE)</text>
-  <text x="48" y="432" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#0F172A">• GitHub Team Remote (github):  github.com/Monish-says/Deliveriq-ai  — Official Hackathon Submission &amp; Two-Member Review/CI (.github/workflows/ci.yml)</text>
-  <text x="48" y="454" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#0F172A">• GitLab Deploy Remote (origin):  gitlab.com/amrita-group9341751/deliveriq-ai  — Preserved Render Blueprint autoDeployTrigger: commit Source</text>
-  <text x="48" y="474" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#475569">Production database credentials (DATABASE_URL) remain exclusively in Render environment settings — never committed to Git.</text>
+  <text x="48" y="408" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">CI VERIFICATION &amp; RUNTIME CREDENTIAL ISOLATION</text>
+  <text x="48" y="432" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#0F172A">• Continuous Integration:  GitHub Actions (.github/workflows/ci.yml) runs PostgreSQL 17 schema checks, ML/SQL tests, and frontend builds</text>
+  <text x="48" y="454" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#0F172A">• Origin &amp; CORS Policy:  FastAPI restricts cross-origin requests strictly to configured web origins via CORS_ORIGINS / CORS_ORIGIN_REGEX</text>
+  <text x="48" y="474" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#475569">Database credentials (DATABASE_URL) and optional routing/traffic API keys stay inside server environment settings and are never tracked in Git.</text>
 
   <!-- Network Arrows -->
   <line x1="208" y1="174" x2="244" y2="174" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>

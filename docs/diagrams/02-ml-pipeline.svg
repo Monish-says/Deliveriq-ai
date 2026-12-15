@@ -32,7 +32,7 @@
 
   <rect x="298" y="80" width="242" height="140" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" filter="url(#shadow)"/>
   <rect x="298" y="80" width="242" height="30" rx="10" fill="#0284C7"/>
-  <text x="312" y="100" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">STEP 2 · CLEANING &amp; GEO-1</text>
+  <text x="312" y="100" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">STEP 2 · CLEANING &amp; NORMALIZATION</text>
   <text x="312" y="130" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0F172A">• Resolve Excel time fractions &amp; rollovers</text>
   <text x="312" y="148" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0F172A">• Separate raw_city_name &amp; urbanization</text>
   <text x="312" y="166" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0F172A">• Assign 22 cities × 5 sectors (110 zones)</text>

@@ -1,4 +1,4 @@
-"""Synchronize spatial zone_prev_hour_* features in PostgreSQL after GEO-1 migration.
+"""Synchronize spatial zone_prev_hour_* features in PostgreSQL after geographic normalization.
 
 Preserves all 500,000 historical orders, IDs, timestamps, splits, and target durations.
 Recomputes strictly causal (prior.delivered_at < current.prediction_timestamp) 1-hour

@@ -1,6 +1,6 @@
 """Canonical city, urbanization-tier, and spatial delivery-zone normalization.
 
-Resolves audit finding GEO-1 by cleanly separating:
+Separates source location labels into distinct schema attributes:
 - raw_city_name: original source city/prefix/tier label preserved verbatim
 - canonical_city_name: normalized city entity (e.g. 'Kanpur', 'Mumbai')
 - urbanization_category: 'Metropolitan' | 'Urban' | 'Semi-Urban' (never treated as spatial zone)

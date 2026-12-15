@@ -1,6 +1,6 @@
 -- ============================================================================
 -- DeliverIQ AI — PostgreSQL 17 Schema with Monthly Range Partitioning
--- Updated for GEO-1 canonical geographical normalization
+-- Includes separated canonical city, urbanization category, and spatial zone fields
 -- ============================================================================
 
 CREATE TABLE IF NOT EXISTS city_zones_ref (

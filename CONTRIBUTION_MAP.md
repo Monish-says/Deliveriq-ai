@@ -1,37 +1,56 @@
-# DeliverIQ AI — Two-Member Ownership & Module Map
+# Module Ownership & Integration Boundaries
 
-DeliverIQ AI is organized into two clearly delineated engineering modules inside one shared GitHub repository ([`https://github.com/Monish-says/Deliveriq-ai`](https://github.com/Monish-says/Deliveriq-ai)) with explicit file-level boundaries in [`MONISH_FILES.md`](./MONISH_FILES.md) and [`DEDEEPIYA_FILES.md`](./DEDEEPIYA_FILES.md).
-
-> **Collaborative Baseline vs Individual GitHub History:** The complete DeliverIQ AI platform was engineered, tested, and deployed collaboratively in the working repository (`origin` GitLab). For transparent GitHub technical evaluation, the initial upload to `github.com/Monish-says/Deliveriq-ai` publishes **Monish's assigned ML & Data Engineering modules plus shared infrastructure**, while **Dedeepya's assigned Application & Operations Intelligence modules** are withheld from the initial commit so she can review, commit, and maintain them cleanly under her own GitHub account (`DEDEEPIYA_ONBOARDING.md`). Neither history is rewritten nor authorship fabricated.
+DeliverIQ AI is split into two primary engineering modules connected through typed schemas (`app/schemas/`), the PostgreSQL warehouse (`historical_orders`), and the serialized model artifact (`artifacts/model_bundle.joblib`).
 
 ---
 
-## Member 1 — Monish (`Monish-says`): ML & Data Engineering
-*Full exact path list (55 files): [`MONISH_FILES.md`](./MONISH_FILES.md)*
+## 1. Machine Learning & Data Engineering — Monish (`@Monish-says`)
 
-- **Dataset Sourcing & Provenance:** MIT-licensed public Zomato ingestion (`allenborochin/zomato_delivery_EDA`), anomaly logging, `461,871`-row seeded synthetic generator, and `500,000`-row canonical dataset assembly (`scripts/download_data.py`, `generate_data.py`, `prepare_data.py`, `DATA.md`).
-- **PostgreSQL Warehouse & SQL Features:** 12 monthly range partitions, FK dimension tables, causal `ROWS BETWEEN 20 PRECEDING AND 1 PRECEDING` SQL windows (`delivered_at < prediction_timestamp`), 5 B-tree/BRIN indexes, and `EXPLAIN ANALYZE` benchmarks (`sql/*.sql`, `app/database/connection.py`, `scripts/load_database.py`, `run_db_benchmarks.py`).
-- **Classical ML, TreeSHAP & Evaluation:** Chronological `70/15/15` split (`sealed_test` isolated), 32-feature leakage-safe engineering, Naive/RF/CatBoost training (`3.541 min` MAE), exact TreeSHAP explanations, permutation importance, festival-shift evaluation, and validated sealed-test predictions (`app/ml/*`, `artifacts/`, `submissions/`, `tests/test_data.py`, `test_ml.py`, `test_sql.py`).
+**Scope**
+- Public Zomato ingestion, timestamp/missing-value cleaning, and deterministic synthetic data generation (`500,000` rows across `dev` and `full` configurations)
+- Canonical city, urbanization category, and spatial sector mapping (`app/ml/geo.py`)
+- PostgreSQL 17 monthly range-partitioned schema, foreign keys, chunked data loading, B-tree/BRIN indexing, and `EXPLAIN ANALYZE` benchmarks (`sql/`, `benchmarks/`)
+- Causal SQL historical feature engineering (`ROWS BETWEEN 20 PRECEDING AND 1 PRECEDING` with `delivered_at < prediction_timestamp`)
+- Chronological `70 / 15 / 15` train / validation / sealed-test split with isolated test labels
+- Naive Median Baseline, Random Forest, and CatBoost training, preprocessing, TreeSHAP attribution, permutation importance, and festival shift evaluation (`app/ml/`, `artifacts/`)
+- Sealed-test prediction generation and format validation (`submissions/sealed_test_predictions.csv`)
+
+**Directories & Files**
+- `app/ml/` (`features.py`, `geo.py`, `preprocessing.py`, `train.py`, `evaluate.py`, `explain.py`, `inference.py`)
+- `app/database/connection.py` and PostgreSQL training extraction methods in `app/database/repository.py`
+- `sql/` (`schema.sql`, `features.sql`, `indexes.sql`, `query_benchmarks.sql`, `migrations/`)
+- `scripts/` (`download_data.py`, `generate_data.py`, `prepare_data.py`, `load_database.py`, `seed_cloud_db.py`, `train_model.py`, `run_db_benchmarks.py`, `generate_submission.py`, `validate_submission.py`)
+- `artifacts/`, `benchmarks/`, `data/metadata/`, `submissions/`
+- `tests/test_data.py`, `tests/test_ml.py`, `tests/test_sql.py`
+- `DATA.md`, `docs/data-model.md`, `docs/data-provenance.md`, `docs/ml-methodology.md`, `docs/evaluation.md`, `docs/sql-feature-engineering.md`, `docs/sql-performance.md`
 
 ---
 
-## Member 2 — Dedeepya: Application & Operations Intelligence Engineering
-*Full exact path list (73 files): [`DEDEEPIYA_FILES.md`](./DEDEEPIYA_FILES.md) · Onboarding: [`DEDEEPIYA_ONBOARDING.md`](./DEDEEPIYA_ONBOARDING.md)*
+## 2. Application & Operations Intelligence — Dedeepya
 
-- **FastAPI Serving Layer & APIs:** REST/SSE routers (`/health`, `/version`, `/options`, `/predict`, `/explain`, `/analytics/*`, `/integrations/status`, `/routes`, `/weather`, `/traffic`, `/simulations/*`), lifespan management, and CORS (`app/main.py`, `app/api/*`).
-- **Dynamic Delay Intelligence & Filtered Operations Analytics:** City/zone/date-filtered SQL aggregations (`city`, `city_zone`, `start_date`, `end_date`), rider/zone comparisons, slow kitchen rankings, and configurable threshold-gated recommendations (`_build_delay_recommendations` and analytics methods in `app/database/repository.py`).
-- **Geospatial Integrations & Route Simulation Engine:** Open-Meteo weather, OSRM / OpenRouteService street routing, TomTom Flow (`Simulated` fallback), OpenFreeMap style verification, `SimulationStore` (TTL + LRU), polyline interpolation, and disruption shocks (`app/integrations/*`, `app/simulation/engine.py`).
-- **Enterprise React + TypeScript Frontend:** Custom SVG branding, Recharts analytics across all 8 views, MapLibre GL JS + Turf.js animated courier simulation, rain/storm overlays, and crimson roadblock visualization (`frontend/`, `tests/test_api.py`, `test_simulation.py`, `docs/delay-intelligence.md`, `delivery-simulation.md`, `api-reference.md`, `docs/screenshots/*`).
+**Scope**
+- FastAPI service setup, lifespan hooks, CORS configuration, `/health`, `/version`, and `/api/v1/*` REST and SSE endpoints
+- Parameterized operational analytics (`city`, `city_zone`, `start_date`, `end_date` filters) and threshold-based Delay Intelligence recommendations
+- External service adapters for Open-Meteo weather, OSRM / OpenRouteService road geometry, OpenFreeMap vector tile checks, and TomTom traffic fallback
+- Route simulation engine (`SimulationStore` with TTL + LRU bounds, polyline distance/bearing interpolation, playback speed controls, and mid-route disruption events)
+- React 19 + TypeScript web interface, Recharts dashboards, and MapLibre GL JS + Turf.js interactive route simulator
+
+**Directories & Files**
+- `app/main.py`, `app/api/` (`system.py`, `predict.py`, `analytics.py`, `integrations.py`, `simulations.py`)
+- Operational analytics and recommendation queries in `app/database/repository.py` (`get_overview`, `get_delays`, `get_zones`, `get_riders`, `get_festival_db_stats`, `get_data_intelligence`, `get_dynamic_options`, `_build_delay_recommendations`)
+- `app/integrations/` (`base.py`, `weather.py`, `routing.py`, `traffic.py`, `map_style.py`)
+- `app/simulation/engine.py`
+- `frontend/` (all React pages, MapLibre components, API client, and Vitest tests)
+- `tests/test_api.py`, `tests/test_simulation.py`, `tests/test_cloud_deploy.py`
+- `docs/api-reference.md`, `docs/delay-intelligence.md`, `docs/delivery-simulation.md`, `docs/operations-recommendations.md`
 
 ---
 
-## Shared Infrastructure & Explicitly Documented Interfaces
+## 3. Shared Interfaces
 
-| File / Area | Classification | Contract Role & Boundary |
-|---|---|---|
-| `README.md`, `DATA.md`, `AI_USAGE.md`, `CONTRIBUTING.md`, `CONTRIBUTION_MAP.md`, `MONISH_FILES.md`, `DEDEEPIYA_FILES.md`, `DEDEEPIYA_ONBOARDING.md`, `LICENSE` | Shared Common Docs | Unified team repository documentation describing both modules & full product |
-| `.env.example`, `.gitignore`, `.dockerignore`, `requirements.txt`, `pytest.ini`, `Dockerfile`, `docker-compose.yml`, `render.yaml`, `firebase.json`, `.firebaserc`, `.github/workflows/ci.yml`, `.github/pull_request_template.md` | Shared Config, CI & PR Workflow | Reproducible runtime, dependency pins, deployment recipes, PR review template & conditional multi-stage CI |
-| `app/__init__.py`, `app/core/*`, `app/schemas/*` | Shared Common Contracts | Typed Pydantic schemas (`PredictionRequest`, `OperationalRecommendation`, `SimulationStateResponse`) decoupling ML inference from REST/React clients |
-| `app/ml/geo.py` | Monish Primary · Shared Contract | Defines canonical 22 cities, `urbanization_category`, and 110 spatial zones; imported by Dedeepya's `/options`, filters, and dashboard selectors |
-| `app/database/repository.py` | **Documented Shared File** | Resides in initial `app/database/` core because `app/ml/train.py` calls `export_training_and_val_frames()` (Monish). Operational analytics (`get_overview`, `get_delays`, `get_zones`, `get_riders`, `_build_delay_recommendations`) are owned & evolved by Dedeepya via PRs |
-| `docs/architecture.md`, `docs/deployment.md`, `docs/runbook.md`, `docs/limitations.md`, `docs/diagrams/01-*.svg`, `07-*.svg` | Shared System Reference | Top-level architecture, deployment runbooks, and system limitations |
+| Interface | Producer | Consumer | Contract |
+|---|---|---|---|
+| `artifacts/model_bundle.joblib` | `app/ml/train.py` | `app/ml/inference.py` → `/api/v1/predict`, `/explain` | `MODEL_FEATURE_COLUMNS` (32 features) & `PredictionRequest` |
+| `historical_orders` & ref tables | `sql/schema.sql`, `scripts/load_database.py` | `app/database/repository.py` → `/api/v1/analytics/*` | Parameterized SQL over normalized city & spatial zone columns |
+| `artifacts/*.json`, `benchmarks/*.json` | `train.py`, `run_db_benchmarks.py` | `/api/v1/analytics/model`, `/festivals`, `/data` | Typed response schemas in `app/schemas/analytics.py` |
+| `app/core/`, `app/schemas/`, Docker & CI | Shared | Both modules | `.env.example`, `Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml` |

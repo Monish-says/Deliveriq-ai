@@ -1,7 +1,7 @@
 # AI Development Tools & Verification Log (`AI_USAGE.md`)
 
 ## AI Tooling Used
-- **Antigravity Coding Assistant (Gemini):** Used for scaffolding the modular Python/FastAPI/React/SQL project structure, drafting data processing and simulation modules, writing automated test suites, and diagnosing execution errors during verification.
+- **Gemini Coding Assistant:** Used during development to scaffold boilerplate Python/FastAPI/React file layouts, draft SQL test fixtures, and inspect stack traces during local verification.
 
 All generated code, SQL queries, ML metrics, and UI integrations were executed and verified locally against Python 3.12, PostgreSQL 17, and Vite/TypeScript builds.
 

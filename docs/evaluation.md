@@ -22,7 +22,7 @@ Primary selection metric: **MAE (minutes)**.
 | **Random Forest Regressor** (`n_estimators=80`) | **3.845 min** | 5.016 min | 0.8885 | 3.133 min | 71.71% | 95.52% | 48.63s |
 | **CatBoost Regressor (`deliveriq-catboost-v1.1.0`)** | **3.541 min** | **4.678 min** | **0.9030** | **2.861 min** | **75.52%** | **96.71%** | 200.02s |
 
-**Winner:** **CatBoost Regressor** (`iterations=550`, `best_iteration=549`, `depth=6`, `learning_rate=0.085`, `loss_function='MAE'`), reducing MAE by **69.1%** relative to the naive baseline and **0.304 min** relative to Random Forest (and improving `-0.0031 min` MAE vs archived `deliveriq-catboost-v1.0.0` baseline `3.5445 min` after canonical GEO-1 separation).
+**Winner:** **CatBoost Regressor** (`iterations=550`, `best_iteration=549`, `depth=6`, `learning_rate=0.085`, `loss_function='MAE'`), reducing MAE by **69.1%** relative to the naive baseline and **0.304 min** relative to Random Forest (improving `-0.0031 min` MAE over archived `deliveriq-catboost-v1.0.0` baseline `3.5445 min` following city and urbanization normalization).
 
 ### Evaluation Provenance Separation (`evaluation_provenance`)
 - **Synthetic-Source Chronological Validation (`2022-10-10` → `2022-12-06`):** `75,000` validation records (`100.0%` synthetic because public Zomato observations terminate on `2022-04-06`). Accordingly, the `3.541 min` MAE summarizes generalization on the non-public synthetic chronological validation period.

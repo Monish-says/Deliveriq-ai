@@ -1,5 +1,5 @@
 -- ============================================================================
--- Migration 001: GEO-1 Canonical City & Spatial Zone Normalization
+-- Migration 001: Canonical City & Spatial Zone Normalization
 -- Safely upgrades existing PostgreSQL 500k rows in-place WITHOUT deleting
 -- or losing any historical orders. Idempotent and transactional.
 -- ============================================================================

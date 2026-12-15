@@ -33,7 +33,7 @@
   <text x="58" y="176" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0284C7">download_data.py · generate_data.py (500k rows)</text>
 
   <rect x="44" y="216" width="258" height="72" rx="8" fill="#FFFFFF" stroke="#93C5FD" filter="url(#card-shadow)"/>
-  <text x="58" y="237" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Preparation &amp; GEO-1 Normalization</text>
+  <text x="58" y="237" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Data Cleaning &amp; Geo Normalization</text>
   <text x="58" y="254" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#475569">22 canonical cities, 110 spatial zones, causal</text>
   <text x="58" y="270" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#475569">as-of sweep, 70/15/15 chronological split</text>
 
