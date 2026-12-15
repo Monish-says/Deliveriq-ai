@@ -13,13 +13,12 @@
 ## 📸 Screenshots
 
 ### Home Page
-![Home Page](docs/screenshots/home.png)
+![Home Page](docs/screenshots/overview.png)
 
 ### Prediction Page
-![Prediction Page](docs/screenshots/prediction.png)
+![Prediction Page](docs/screenshots/prediction-explain.png)
 
-### Operations Dashboard
-![Operations Dashboard](docs/screenshots/dashboard.png)
+
 
 ### Analytics / Insights
 ![Analytics](docs/screenshots/analytics.png)
