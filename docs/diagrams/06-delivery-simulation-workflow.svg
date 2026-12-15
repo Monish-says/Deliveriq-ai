@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="1120" height="500" role="img" aria-label="DeliverIQ AI Interactive Delivery Simulation Workflow">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="500" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <g transform="translate(28, 20)">
+    <rect x="0" y="0" width="32" height="32" rx="8" fill="#0F172A"/>
+    <path d="M7 22L13 12L19 17L25 9" stroke="#38BDF8" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+    <circle cx="25" cy="9" r="2.4" fill="#10B981"/>
+    <text x="44" y="14" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Geospatial Routing &amp; Interactive Delivery Simulation Workflow</text>
+    <text x="44" y="30" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" fill="#475569">OSRM Road Geometry → CatBoost Baseline ETA → SSE + 60fps Polyline Interpolation → Mid-Journey Disruption Modeling</text>
+  </g>
+
+  <!-- Row 1 -->
+  <rect x="28" y="80" width="242" height="144" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="28" y="80" width="242" height="28" rx="10" fill="#0284C7"/>
+  <text x="42" y="99" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">1. ROUTE ACQUISITION</text>
+  <text x="42" y="128" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">POST /api/v1/routes</text>
+  <text x="42" y="146" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• Auto-triggers on mount &amp; city/hub change</text>
+  <text x="42" y="164" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• OSRM full GeoJSON street coordinates</text>
+  <text x="42" y="182" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• Optional OpenRouteService when keyed</text>
+  <text x="42" y="206" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#059669">Labeled grid fallback if upstream down</text>
+
+  <rect x="300" y="80" width="242" height="144" rx="10" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="300" y="80" width="242" height="28" rx="10" fill="#4F46E5"/>
+  <text x="314" y="99" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">2. BASELINE ML + STORE</text>
+  <text x="314" y="128" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">POST /api/v1/simulations</text>
+  <text x="314" y="146" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• Calls CatBoost for acceptance ETA baseline</text>
+  <text x="314" y="164" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• Computes cumulative Haversine polyline</text>
+  <text x="314" y="182" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• Persists in SimulationStore (TTL + LRU)</text>
+  <text x="314" y="206" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#4F46E5">ml_predicted_duration_min locked</text>
+
+  <rect x="572" y="80" width="250" height="144" rx="10" fill="#FFFFFF" stroke="#34D399" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="572" y="80" width="250" height="28" rx="10" fill="#059669"/>
+  <text x="586" y="99" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">3. PLAYBACK &amp; STREAMING</text>
+  <text x="586" y="128" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">Controls + SSE /stream</text>
+  <text x="586" y="146" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• Start, Pause, Resume, Reset, Speed 1x-10x</text>
+  <text x="586" y="164" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• Server clock interpolates lat/lon/bearing</text>
+  <text x="586" y="182" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• Client rAF + Turf.js glides courier icon</text>
+  <text x="586" y="206" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#059669">Transparent polling fallback if SSE drops</text>
+
+  <rect x="852" y="80" width="240" height="144" rx="10" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="852" y="80" width="240" height="28" rx="10" fill="#E11D48"/>
+  <text x="866" y="99" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">4. DISRUPTION INJECTION</text>
+  <text x="866" y="128" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">POST /simulations/{id}/events</text>
+  <text x="866" y="146" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• Sudden Heavy Rainfall (rain/storm layer)</text>
+  <text x="866" y="164" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• Road Closure / Detour (crimson segment)</text>
+  <text x="866" y="182" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• Traffic Surge / Prep Delay / Order Stack</text>
+  <text x="866" y="206" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#E11D48">Updates scenario_adjusted_eta_min</text>
+
+  <line x1="270" y1="152" x2="298" y2="152" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="542" y1="152" x2="570" y2="152" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="822" y1="152" x2="850" y2="152" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Bottom Visual Layer & Telemetry Separation -->
+  <rect x="28" y="274" width="1064" height="196" rx="12" fill="#0F172A" filter="url(#shadow)"/>
+  <text x="48" y="302" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#38BDF8">5. LIVE MAPLIBRE GL JS CANVAS &amp; SEPARATED ETA TELEMETRY</text>
+
+  <rect x="48" y="320" width="328" height="130" rx="8" fill="#1E293B"/>
+  <text x="64" y="344" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">Street Network Visuals</text>
+  <text x="64" y="364" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#CBD5E1">• Full road route + sky-blue traveled slice</text>
+  <text x="64" y="382" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#CBD5E1">• Rotating directional courier vehicle SVG</text>
+  <text x="64" y="400" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#CBD5E1">• Restaurant (R) &amp; Customer (C) pins</text>
+  <text x="64" y="422" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#38BDF8">Auto fitBounds across 22 Indian cities</text>
+
+  <rect x="394" y="320" width="328" height="130" rx="8" fill="#1E293B"/>
+  <text x="410" y="344" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">Animated Weather &amp; Hazards</text>
+  <text x="410" y="364" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#CBD5E1">• CSS animated rain &amp; heavy storm sheets</text>
+  <text x="410" y="382" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#CBD5E1">• Roadblock pulse pin &amp; crimson road stretch</text>
+  <text x="410" y="400" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#CBD5E1">• Multi-scenario side-by-side comparison</text>
+  <text x="410" y="422" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#F87171">Honest label: SIMULATED DELIVERY</text>
+
+  <rect x="740" y="320" width="332" height="130" rx="8" fill="#1E293B"/>
+  <text x="756" y="344" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">Model Baseline vs Adjusted ETA</text>
+  <text x="756" y="364" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#CBD5E1">• ML Predicted ETA remains fixed baseline</text>
+  <text x="756" y="382" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#CBD5E1">• Scenario ETA adds rule-based disruption min</text>
+  <text x="756" y="400" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#CBD5E1">• Elapsed, Remaining ETA, Dist Left, Progress %</text>
+  <text x="756" y="422" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#34D399">Reproducible by simulation_seed</text>
+
+  <path d="M 972 224 L 972 248 L 560 248 L 560 272" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

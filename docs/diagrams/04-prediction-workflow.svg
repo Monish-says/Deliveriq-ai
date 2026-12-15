@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="1120" height="500" role="img" aria-label="DeliverIQ AI Live Prediction and TreeSHAP Workflow">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="500" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <g transform="translate(28, 20)">
+    <rect x="0" y="0" width="32" height="32" rx="8" fill="#0F172A"/>
+    <path d="M7 22L13 12L19 17L25 9" stroke="#38BDF8" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+    <circle cx="25" cy="9" r="2.4" fill="#10B981"/>
+    <text x="44" y="14" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Real-Time Prediction &amp; TreeSHAP Explainability Workflow</text>
+    <text x="44" y="30" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" fill="#475569">POST /api/v1/predict &amp; POST /api/v1/explain · Consistent 32-Feature Inference Without Leakage</text>
+  </g>
+
+  <!-- Step 1 -->
+  <rect x="28" y="80" width="232" height="165" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="28" y="80" width="232" height="28" rx="10" fill="#0284C7"/>
+  <text x="40" y="99" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">1. USER DISPATCH FORM</text>
+  <text x="40" y="126" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0F172A">• City, spatial city_zone, tier</text>
+  <text x="40" y="144" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0F172A">• Distance (km), Est. Prep (min)</text>
+  <text x="40" y="162" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0F172A">• Order hour/day, Festival toggle</text>
+  <text x="40" y="180" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0F172A">• Traffic tier, Vehicle, Active orders</text>
+  <text x="40" y="198" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0F172A">• Weather preset OR Live Weather</text>
+  <text x="40" y="224" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#0284C7">NumericInput allows full editing</text>
+
+  <!-- Step 2 -->
+  <rect x="296" y="80" width="242" height="165" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="296" y="80" width="242" height="28" rx="10" fill="#1E3A8A"/>
+  <text x="308" y="99" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">2. VALIDATION &amp; ENRICHMENT</text>
+  <text x="308" y="126" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0F172A">• Pydantic PredictionRequest ranges</text>
+  <text x="308" y="144" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0F172A">• Optional Open-Meteo temp &amp; rain</text>
+  <text x="308" y="162" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0F172A">• Optional OSRM road distance_km</text>
+  <text x="308" y="180" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0F172A">• Zone/rider causal baseline lookup</text>
+  <text x="308" y="200" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0F172A">• Weather source flag tracked:</text>
+  <text x="308" y="220" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#059669">manual | live_api | simulated</text>
+
+  <!-- Step 3 -->
+  <rect x="574" y="80" width="248" height="165" rx="10" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="574" y="80" width="248" height="28" rx="10" fill="#4F46E5"/>
+  <text x="586" y="99" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">3. 32-FEATURE VECTOR PREP</text>
+  <text x="586" y="126" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0F172A">engineer_features() builds exact match:</text>
+  <text x="586" y="145" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• hour_sin / hour_cos cyclical encoding</text>
+  <text x="586" y="162" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• weather_severity_score, traffic_severity</text>
+  <text x="586" y="179" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• distance_x_traffic interaction term</text>
+  <text x="586" y="196" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">• prep_plus_workload, distance_band</text>
+  <text x="586" y="222" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#4F46E5">Exact training column order enforced</text>
+
+  <!-- Step 4 -->
+  <rect x="858" y="80" width="234" height="165" rx="10" fill="#0F172A" filter="url(#shadow)"/>
+  <rect x="858" y="80" width="234" height="28" rx="10" fill="#059669"/>
+  <text x="870" y="99" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">4. CATBOOST + TREESHAP</text>
+  <text x="870" y="128" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#FFFFFF">Cached Bundle Inference:</text>
+  <text x="870" y="146" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#CBD5E1">deliveriq-catboost-v1.1.0</text>
+  <text x="870" y="168" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#FFFFFF">Exact TreeSHAP Values:</text>
+  <text x="870" y="186" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#CBD5E1">base_value + sum(phi_i) = pred</text>
+  <text x="870" y="206" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#CBD5E1">Residual P15–P85 uncertainty band</text>
+  <text x="870" y="226" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#34D399">Stateless · Fast CPU (~8 ms)</text>
+
+  <!-- Top Row Arrows -->
+  <line x1="260" y1="162" x2="294" y2="162" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="538" y1="162" x2="572" y2="162" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="822" y1="162" x2="856" y2="162" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 5 & 6 Response + UI -->
+  <rect x="28" y="292" width="1064" height="176" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="48" y="318" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0F172A">5. PREDICTION RESPONSE PAYLOAD &amp; REACT EXPLAINABILITY VIEW</text>
+
+  <rect x="48" y="334" width="320" height="114" rx="8" fill="#F0F9FF" stroke="#BAE6FD"/>
+  <text x="64" y="356" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#0369A1">Duration, Risk &amp; Metadata</text>
+  <text x="64" y="376" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#334155">• Unique prediction_id (pred-...)</text>
+  <text x="64" y="394" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#334155">• Predicted duration (min) + P15–P85 interval</text>
+  <text x="64" y="412" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#334155">• SLA status (On-Time vs Likely Delayed &gt;=35m)</text>
+  <text x="64" y="430" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#0284C7">• Model version + timestamp</text>
+
+  <rect x="388" y="334" width="336" height="114" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="404" y="356" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#047857">Exact Per-Order SHAP Drivers</text>
+  <text x="404" y="376" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#334155">• Ranked positive (+) &amp; negative (-) min deltas</text>
+  <text x="404" y="394" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#334155">• Human-readable explanation anchored to inputs</text>
+  <text x="404" y="412" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#334155">• Recharts diverging feature contribution bars</text>
+  <text x="404" y="430" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#059669">• Zero fabricated explanations</text>
+
+  <rect x="744" y="334" width="328" height="114" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="760" y="356" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Transparent Model Input Echo</text>
+  <text x="760" y="376" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#334155">• Echoes full 32-feature dictionary sent to CatBoost</text>
+  <text x="760" y="394" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#334155">• Shows per-feature provenance badge:</text>
+  <text x="760" y="412" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">user_provided | automatically_derived</text>
+  <text x="760" y="428" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#475569">api_enriched | database_derived</text>
+
+  <path d="M 975 245 L 975 268 L 560 268 L 560 290" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>
