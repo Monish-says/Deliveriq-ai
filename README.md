@@ -1,31 +1,3 @@
-# DeliverIQ AI — Food Delivery Prediction & Operations Intelligence
-
-<p align="center">
-  <a href="https://deliveriq-517801.web.app/">
-    <img src="https://img.shields.io/badge/Live%20Demo-deliveriq--517801.web.app-brightgreen?style=for-the-badge" alt="Live Demo">
-  </a>
-</p>
-
-🔗 **Live Web App:** https://deliveriq-517801.web.app/
-
----
-
-## 📸 Screenshots
-
-### Home Page
-![Home Page](docs/screenshots/overview.png)
-
-### Prediction Page
-![Prediction Page](docs/screenshots/prediction-explain.png)
-
-
-
-### Analytics / Insights
-![Analytics](docs/screenshots/analytics.png)
-
----
-
-(rest of your existing README continues below)
 <div align="center">
 
 <img src="./docs/diagrams/01-system-architecture.svg" alt="DeliverIQ AI System Architecture" width="920"/>
@@ -33,6 +5,8 @@
 # DeliverIQ AI
 
 **Food Delivery Duration Prediction, Operational Delay Analytics, and Route Simulation**
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-deliveriq--517801.web.app-brightgreen?style=for-the-badge)](https://deliveriq-517801.web.app/)
 
 [![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?logo=github-actions&logoColor=white)](./.github/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](./requirements.txt)
@@ -42,9 +16,27 @@
 
 **ValueHealth AI Internship Hackathon — Track B (Food Delivery Time Prediction, Classical ML)**
 
+🔗 **Live Web App: [https://deliveriq-517801.web.app/](https://deliveriq-517801.web.app/)**
+
 [**Live Web App**](https://deliveriq-517801.web.app/) · [**Live API Docs (`/docs`)**](https://deliveriq-ai-api.onrender.com/docs) · [**Architecture**](./docs/architecture.md) · [**Evaluation**](./docs/evaluation.md) · [**Module Ownership**](./CONTRIBUTION_MAP.md)
 
 </div>
+
+---
+
+## Table of Contents
+
+1. [Overview](#overview)
+2. [Application Screenshots](#application-screenshots)
+3. [Live Deployment](#live-deployment)
+4. [Technology Stack](#technology-stack)
+5. [System Architecture](#system-architecture)
+6. [Dataset & Temporal Split](#dataset--temporal-split)
+7. [Machine Learning Results](#machine-learning-results)
+8. [PostgreSQL Schema, SQL Window Features & Benchmarks](#postgresql-schema-sql-window-features--benchmarks)
+9. [Local Setup & Execution](#local-setup--execution)
+10. [Team & Module Ownership](#team--module-ownership)
+11. [Known Limitations & Credits](#known-limitations--credits)
 
 ---
 
@@ -53,10 +45,35 @@
 DeliverIQ AI predicts end-to-end food delivery time at the moment of order acceptance (`prediction_timestamp`), explains per-order drivers with exact TreeSHAP values, analyzes historical bottlenecks across 500,000 partitioned PostgreSQL records, and simulates courier routes on real road networks.
 
 ### Problem & Engineering Scope
-- **Leakage-Safe ETA Regression:** Predicts total delivery minutes using only variables known at order acceptance—excluding post-acceptance pickup timestamps, actual preparation time, and in-flight orders.
+
+- **Leakage-Safe ETA Regression:** Predicts total delivery minutes using only variables known at order acceptance, excluding post-acceptance pickup timestamps, actual preparation time, and in-flight orders.
 - **Event-Time SQL Feature Engineering:** Computes trailing 20-order courier averages (`ROWS BETWEEN 20 PRECEDING AND 1 PRECEDING`) and previous-hour zone completion metrics strictly over orders where `delivered_at < prediction_timestamp`.
 - **Distribution-Shift Diagnostics:** Evaluates prediction error drift between normal operating conditions and high-congestion festival periods without touching the sealed test holdout.
 - **Operations & Route Simulation:** Pairs filtered SQL delay analytics with an interactive MapLibre GL JS + OSRM street-network simulator (`SIMULATED DELIVERY`).
+
+---
+
+## Application Screenshots
+
+Screenshots of the deployed application at [deliveriq-517801.web.app](https://deliveriq-517801.web.app/).
+
+### Overview
+![Overview](docs/screenshots/overview.png)
+
+### Delivery Prediction
+![Delivery Prediction](docs/screenshots/delivery-prediction.jpeg)
+
+### Data Intelligence
+![Data Intelligence](docs/screenshots/dataintelligence.jpeg)
+
+### Model Performance
+![Model Performance](docs/screenshots/model-performance.png)
+
+### Festival Impact
+![Festival Impact](docs/screenshots/festival-impact.png)
+
+### Live Route Simulator
+![Live Route Simulator](docs/screenshots/live-simulator.png)
 
 ---
 
@@ -95,6 +112,8 @@ flowchart LR
     API <-->|HTTPS JSON & SSE| UI[React + TypeScript App<br/>Analytics & MapLibre Views]
 ```
 
+### Repository Layout
+
 ```
 deliveriq-ai/
 ├── app/
@@ -111,13 +130,15 @@ deliveriq-ai/
 ├── artifacts/               # Serialized model_bundle.joblib (v1.1.0) and evaluation JSONs
 ├── benchmarks/              # Before/after EXPLAIN ANALYZE PostgreSQL plan outputs
 ├── submissions/             # 75,000-row sealed_test_predictions.csv
-├── docs/                    # Technical documentation and SVG architecture diagrams
+├── docs/                    # Technical documentation, SVG diagrams and screenshots
 └── tests/                   # Pytest suite covering data, ML leakage, SQL, API, and simulation
 ```
 
 ---
 
-## Dataset & Temporal Split ([`DATA.md`](./DATA.md))
+## Dataset & Temporal Split
+
+Full details: [`DATA.md`](./DATA.md)
 
 | Subset | Rows | Share | Date Window (`order_timestamp`) | Source Tag |
 |---|---:|---:|---|---|
@@ -133,7 +154,9 @@ deliveriq-ai/
 
 ---
 
-## Machine Learning Results ([`docs/ml-methodology.md`](./docs/ml-methodology.md) · [`docs/evaluation.md`](./docs/evaluation.md))
+## Machine Learning Results
+
+Full details: [`docs/ml-methodology.md`](./docs/ml-methodology.md) · [`docs/evaluation.md`](./docs/evaluation.md)
 
 <img src="./docs/diagrams/02-ml-pipeline.svg" alt="DeliverIQ AI ML Pipeline" width="880"/>
 
@@ -152,12 +175,14 @@ Models train directly from PostgreSQL (`split IN ('train', 'val')`) over **32 pr
 
 ---
 
-## PostgreSQL Schema, SQL Window Features & Benchmarks ([`docs/sql-performance.md`](./docs/sql-performance.md))
+## PostgreSQL Schema, SQL Window Features & Benchmarks
+
+Full details: [`docs/sql-performance.md`](./docs/sql-performance.md)
 
 <img src="./docs/diagrams/03-database-architecture.svg" alt="DeliverIQ AI PostgreSQL Architecture" width="880"/>
 
-- **Schema & Partitioning (`sql/schema.sql`):** `historical_orders` is partitioned by month (`PARTITION BY RANGE (order_timestamp)`) across 12 monthly tables (`2022_02`..`2023_01`) + `default`, with foreign keys to `city_zones_ref`, `restaurants_ref`, and `riders_ref`.
-- **Causal Window Features (`sql/features.sql`):** Pairs `ROWS BETWEEN 20 PRECEDING AND 1 PRECEDING` with a `LATERAL` join enforcing `cd.delivered_at < o.prediction_timestamp` so orders still in transit at prediction time cannot leak into historical averages.
+- **Schema & Partitioning (`sql/schema.sql`):** `historical_orders` is partitioned by month (`PARTITION BY RANGE (order_timestamp)`) across 12 monthly tables (`2022_02`..`2023_01`) plus `default`, with foreign keys to `city_zones_ref`, `restaurants_ref`, and `riders_ref`.
+- **Causal Window Features (`sql/features.sql`):** Pairs `ROWS BETWEEN 20 PRECEDING AND 1 PRECEDING` with a `LATERAL` join enforcing `cd.delivered_at < o.prediction_timestamp`, so orders still in transit at prediction time cannot leak into historical averages.
 - **`EXPLAIN ANALYZE` Index Benchmarks (`500,000` rows · `benchmarks/explain_analyze_summary.json`):**
 
 | Query | Pre-Index | Post-Index | Speedup | Execution Plan Change |
@@ -194,6 +219,7 @@ cd frontend ; npm install ; npm run dev
 ```
 
 ### Running Tests
+
 ```powershell
 # Python test suite (data, ML leakage, PostgreSQL SQL, API, simulation)
 .venv\Scripts\python.exe -m pytest -v
@@ -207,7 +233,9 @@ cd frontend ; npm test -- --run ; npm run build
 
 ---
 
-## Team & Module Ownership ([`CONTRIBUTION_MAP.md`](./CONTRIBUTION_MAP.md))
+## Team & Module Ownership
+
+Full details: [`CONTRIBUTION_MAP.md`](./CONTRIBUTION_MAP.md)
 
 | Member | Area | Owned Components |
 |---|---|---|
@@ -216,7 +244,9 @@ cd frontend ; npm test -- --run ; npm run build
 
 ---
 
-## Known Limitations & Credits ([`docs/limitations.md`](./docs/limitations.md))
+## Known Limitations & Credits
+
+Full details: [`docs/limitations.md`](./docs/limitations.md)
 
 - **Public vs Synthetic Dates:** Public Zomato observations end on `2022-04-06`; later monthly partitions (`2022-05`–`2023-01`) use seeded synthetic orders (`is_synthetic=true`), so chronological validation and public-only holdout accuracy are reported separately in [`docs/evaluation.md`](./docs/evaluation.md).
 - **Simulated Telemetry:** Map rider motion interpolates along returned OSRM street geometry (`SIMULATED DELIVERY`, not live courier GPS), and traffic defaults to scenario mode unless `TOMTOM_API_KEY` is set.
