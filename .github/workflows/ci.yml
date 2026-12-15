@@ -43,32 +43,29 @@ jobs:
           python-version: "3.12"
           cache: "pip"
 
-      - name: Install Python dependencies
+      - name: Install system OpenMP and Python dependencies
         run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends libgomp1
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Verify PostgreSQL schema & causal SQL window queries
+      - name: Apply PostgreSQL schema and run ML, data, and causal SQL tests
         run: |
-          psql "$DATABASE_URL" -f sql/schema.sql
+          python -c "import os, pathlib, psycopg; conn = psycopg.connect(os.environ['DATABASE_URL'], autocommit=True); conn.execute(pathlib.Path('sql/schema.sql').read_text(encoding='utf-8')); conn.close()"
           pytest tests/test_data.py tests/test_ml.py tests/test_sql.py -v
 
-      - name: Run full backend API & simulation suite when application modules are present
+      - name: Run full API and simulation suite once application modules are merged
         if: hashFiles('app/api/predict.py') != ''
         run: pytest -v
 
   frontend-tests-and-build:
     runs-on: ubuntu-latest
-    if: hashFiles('frontend/package.json') != ''
-    defaults:
-      run:
-        working-directory: frontend
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Node.js 20
+        if: hashFiles('frontend/package.json') != ''
         uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -76,10 +73,16 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install frontend dependencies
+        if: hashFiles('frontend/package.json') != ''
+        working-directory: frontend
         run: npm ci
 
       - name: Run Vitest unit tests
+        if: hashFiles('frontend/package.json') != ''
+        working-directory: frontend
         run: npm test -- --run
 
-      - name: Run TypeScript check & production Vite build
+      - name: Run TypeScript check and production Vite build
+        if: hashFiles('frontend/package.json') != ''
+        working-directory: frontend
         run: npm run build
